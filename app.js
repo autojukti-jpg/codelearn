@@ -110,12 +110,14 @@ function lesson(c,i){
     <div class="quiz"><p><b>${bn(qi+1)}. ${esc(q.q)}</b></p>
     ${q.opts.map((o,oi)=>`<button data-quiz="${qi}" data-opt="${oi}">${esc(o)}</button>`).join('')}
     <p class="quiz-msg" role="status"></p></div>`).join('')}`:''}
+  <!-- AD: lesson-middle --><div class="ad-slot" data-ad="lesson-middle" hidden></div>
   ${x.summary?`<h2>সারসংক্ষেপ</h2><p>${esc(x.summary)}</p>`:''}
   <p><button class="btn ${done[c+'/'+x.id]?'':'hot'}" id="markDone">${done[c+'/'+x.id]?'✔ এই মডিউল শেষ করা আছে':'এই মডিউল শেষ করলাম ✔'}</button></p>
   <div class="lesson-nav">
     ${i>0?`<a class="btn" href="${url(i-1)}">← আগের: ${esc(L[c][i-1].title)}</a>`:'<span></span>'}
     ${i<L[c].length-1?`<a class="btn hot" href="${url(i+1)}">পরের: ${esc(L[c][i+1].title)} »</a>`:`<a class="btn hot" href="#course/${c}">কোর্স শেষ — তালিকায় ফিরো ✔</a>`}
-  </div>`;
+  </div>
+  <!-- AD: lesson-bottom --><div class="ad-slot" data-ad="lesson-bottom" hidden></div>`;
   $('lesson').querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{
     navigator.clipboard?.writeText(b.closest('.block').querySelector('pre').innerText);
     b.textContent='কপি হয়েছে ✔';setTimeout(()=>b.textContent='কপি',1500);});
