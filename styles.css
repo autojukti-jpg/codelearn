@@ -182,3 +182,50 @@ footer a{color:var(--coral-d)}
   .tilt-wrap{min-height:300px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== animation (video reference) ===== */
+html{scroll-behavior:smooth}
+@keyframes floaty{0%,100%{margin-top:0}50%{margin-top:-12px}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;scale:.85}to{opacity:1;scale:1}}
+@keyframes slideLeft{from{opacity:0;transform:translateX(-46px)}to{opacity:1;transform:none}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes pulseDot{0%,100%{transform:scale(1)}50%{transform:scale(1.5)}}
+.hero h1,.hero .lead,.hero .tag{animation:slideLeft .8s ease both}
+.hero .lead{animation-delay:.15s}
+.hero-stats{animation:fadeUp .8s .35s ease both}
+.tilt{animation:popIn .7s ease both,floaty 5s ease-in-out infinite}
+.t1{animation-delay:.1s,0s}.t2{animation-delay:.25s,.8s}.t3{animation-delay:.4s,1.6s}.t4{animation-delay:.55s,2.4s}
+.reveal{opacity:0;transform:translateY(38px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
+.btn.hot{position:relative;overflow:hidden}
+.btn.hot::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff55 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s}
+.btn.hot:hover::after{transform:translateX(120%)}
+.feat .ic{transition:transform .3s}
+.feat:hover .ic{transform:translateY(-6px) rotate(-6deg)}
+/* wave creator-style cards */
+.wave{position:relative;padding:30px 0 10px;overflow:hidden}
+.wave svg{position:absolute;inset:auto 0 30% 0;width:100%;height:120px;opacity:.5}
+.wave-cards{position:relative;display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.wcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 18px;width:190px;text-align:center;box-shadow:0 16px 36px #14161f14;animation:floaty 5.5s ease-in-out infinite;color:inherit;text-decoration:none}
+.wcard:nth-child(1){transform:rotate(-4deg);margin-top:34px}
+.wcard:nth-child(2){transform:rotate(2deg);margin-top:64px;animation-delay:.9s}
+.wcard:nth-child(3){transform:rotate(-2deg);margin-top:10px;animation-delay:1.8s}
+.wcard:nth-child(4){transform:rotate(3deg);margin-top:44px;animation-delay:2.7s}
+.wcard .avatar{width:74px;height:74px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;color:#fff;font:700 22px 'JetBrains Mono',monospace}
+.wcard small{display:inline-block;background:#f1f3fa;color:var(--muted);border-radius:99px;padding:2px 12px;font-size:12.5px}
+.dot-deco{position:absolute;width:12px;height:12px;border-radius:50%;animation:pulseDot 2.6s ease-in-out infinite}
+/* genre pills + lesson list */
+.genre{background:repeating-radial-gradient(circle at 18% 0,#f1f3fa 0 2px,transparent 2px 34px);border-radius:26px;padding:34px 18px}
+.pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0 26px}
+.pills button{border:0;cursor:pointer;font:600 15px 'Hind Siliguri',sans-serif;padding:8px 20px;border-radius:99px;background:#fff;color:var(--muted);box-shadow:0 4px 14px #14161f10;transition:.25s}
+.pills button.on{background:var(--coral);color:#fff;transform:translateY(-2px)}
+.genre-grid{display:grid;grid-template-columns:1fr 300px;gap:22px;max-width:820px;margin:auto;align-items:start}
+.genre-list{display:grid;gap:10px}
+.genre-list a{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:14px;padding:13px 18px;color:inherit;text-decoration:none;box-shadow:0 6px 18px #14161f0d;animation:fadeUp .45s ease both}
+.genre-list .play{flex:none;width:34px;height:34px;border-radius:10px;background:#ffe9e2;color:var(--coral-d);display:grid;place-items:center}
+.genre-card{border-radius:22px;padding:24px;color:#fff;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;transition:background .4s}
+.genre-card b{font:700 30px 'JetBrains Mono',monospace}
+@media(max-width:760px){.genre-grid{grid-template-columns:minmax(0,1fr)}.wcard{width:150px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}

@@ -345,3 +345,44 @@ $('year').textContent=new Date().getFullYear();
 paintHome();
 addEventListener('hashchange',route);
 route();
+
+/* ===== animation: scroll reveal, counter, wave cards, genre tabs ===== */
+(function(){
+  const AV={html:['</>','#14b8a6'],css:['{ }','#a855f7'],js:['JS','#f59e0b'],python:['Py','#3b82f6']};
+  const wc=$('waveCards');
+  if(wc)wc.innerHTML=ORDER.map(c=>`<a class="wcard" href="#course/${c}">
+    <span class="avatar" style="background:${AV[c][1]}">${AV[c][0]}</span>
+    <b style="display:block">${NAMES[c]}</b><small>১০ মডিউল</small></a>`).join('');
+
+  const pills=$('genrePills');
+  function genre(c){
+    document.querySelectorAll('#genrePills button').forEach(b=>b.classList.toggle('on',b.dataset.c===c));
+    $('genreList').innerHTML=L[c].slice(0,4).map((x,i)=>
+      `<a href="#course/${c}/${x.id}" style="animation-delay:${i*0.08}s"><span><b>${esc(x.title)}</b><br>
+      <small style="color:var(--muted)">${esc(x.level)} · ${x.mins||15} মিনিট</small></span><span class="play">▶</span></a>`).join('');
+    const card=$('genreCard');
+    card.style.background={html:'linear-gradient(160deg,#14b8a6,#0f766e)',css:'linear-gradient(160deg,#a855f7,#6d28d9)',
+      js:'linear-gradient(160deg,#f59e0b,#ea580c)',python:'linear-gradient(160deg,#3b82f6,#1d4ed8)'}[c];
+    card.innerHTML=`<b>${NAMES[c]}</b><p style="color:#ffffffdd">${DESC[c]}</p><span>শেষে বানাবে: ${MAKE[c]}</span>`;
+    $('genreStart').href='#course/'+c;
+  }
+  if(pills){pills.innerHTML=ORDER.map(c=>`<button data-c="${c}">#${NAMES[c]}</button>`).join('');
+    pills.querySelectorAll('button').forEach(b=>b.onclick=()=>genre(b.dataset.c));
+    genre('html');}
+
+  /* scroll reveal */
+  const targets=document.querySelectorAll('#p-home section > .wrap > *, .mod, #lesson > *');
+  targets.forEach((el,i)=>{el.classList.add('reveal');if(i%4===1)el.classList.add('d1');if(i%4===2)el.classList.add('d2');});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+  targets.forEach(el=>io.observe(el));
+
+  /* counter count-up (আসল সংখ্যা: ৪ কোর্স, ৪০ মডিউল) */
+  const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    const end=+el.dataset.count;let cur=0;
+    const step=()=>{cur+=Math.max(1,Math.round(end/28));
+      if(cur>=end){el.textContent=bn(end);return;}
+      el.textContent=bn(cur);requestAnimationFrame(step);};
+    step();});
+})();
