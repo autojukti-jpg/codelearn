@@ -229,3 +229,27 @@ html{scroll-behavior:smooth}
 .genre-card b{font:700 30px 'JetBrains Mono',monospace}
 @media(max-width:760px){.genre-grid{grid-template-columns:minmax(0,1fr)}.wcard{width:150px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* ===== smooth slow motion (Emon: slowly slowly, একদম smoothly) ===== */
+:root{--ease:cubic-bezier(.22,.61,.21,1)}
+.hero h1,.hero .lead,.hero .tag{animation-duration:1.4s;animation-timing-function:var(--ease)}
+.hero .lead{animation-delay:.3s}
+.hero-stats{animation-duration:1.4s;animation-delay:.6s;animation-timing-function:var(--ease)}
+.tilt{animation:popIn 1.2s var(--ease) both,floaty 7s ease-in-out infinite;will-change:transform,margin-top;transition:transform .8s var(--ease)}
+.t1{animation-delay:.15s,0s}.t2{animation-delay:.4s,1.2s}.t3{animation-delay:.65s,2.4s}.t4{animation-delay:.9s,3.6s}
+@keyframes floaty{0%,100%{margin-top:0}50%{margin-top:-9px}}
+.reveal{transform:translateY(46px);transition:opacity 1.15s var(--ease),transform 1.15s var(--ease)}
+.reveal.d1{transition-delay:.22s}.reveal.d2{transition-delay:.44s}.reveal.d3{transition-delay:.66s}
+.btn{transition:transform .55s var(--ease),box-shadow .55s var(--ease)}
+.btn:hover{transform:translateY(-3px)}
+.btn.hot::after{transition:transform 1.1s var(--ease)}
+.card,a.card,.tile,.mod,.road a,.wcard,.genre-list a{transition:transform .7s var(--ease),border-color .7s var(--ease),box-shadow .7s var(--ease)}
+.tile:hover{transform:translateY(-8px) rotate(-.6deg)}
+.feat .ic{transition:transform .7s var(--ease)}
+.wcard{animation-duration:8s}
+.dot-deco{animation-duration:4.5s}
+.genre-card{transition:background 1s var(--ease)}
+.pills button{transition:all .55s var(--ease)}
+.progress i{transition:width 1.2s var(--ease)}
+header nav a{transition:color .45s var(--ease),background .45s var(--ease)}
+details{transition:background .5s var(--ease)}

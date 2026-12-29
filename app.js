@@ -375,14 +375,14 @@ route();
   targets.forEach((el,i)=>{el.classList.add('reveal');if(i%4===1)el.classList.add('d1');if(i%4===2)el.classList.add('d2');});
   if(!('IntersectionObserver' in window)){targets.forEach(el=>el.classList.add('in'));}else{
   const io=new IntersectionObserver(es=>es.forEach(e=>{
-    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.08,rootMargin:'0px 0px -40px 0px'});
   targets.forEach(el=>io.observe(el));}
 
   /* counter count-up (আসল সংখ্যা: ৪ কোর্স, ৪০ মডিউল) */
   const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
   document.querySelectorAll('[data-count]').forEach(el=>{
     const end=+el.dataset.count;let cur=0;
-    const step=()=>{cur+=Math.max(1,Math.round(end/28));
+    const step=()=>{cur+=Math.max(1,Math.round(end/90));
       if(cur>=end){el.textContent=bn(end);return;}
       el.textContent=bn(cur);requestAnimationFrame(step);};
     step();});
