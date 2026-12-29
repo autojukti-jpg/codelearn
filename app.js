@@ -18,7 +18,7 @@ const doneCount=c=>L[c].filter(x=>done[c+'/'+x.id]).length;
 /* ---------- home / list ---------- */
 function courseCard(c){
   const n=L[c].length,d=doneCount(c),pct=n?Math.round(d/n*100):0;
-  return `<a class="card" href="#course/${c}"><b>${NAMES[c]}</b>
+  return `<a class="card" href="/${c}/"><b>${NAMES[c]}</b>
   <p>${DESC[c]}</p>
   <div class="progress"><i style="width:${pct}%"></i></div>
   <span class="meta">${bn(n)}টা মডিউল · বেসিক → অ্যাডভান্সড${d?` · ${bn(d)}/${bn(n)} শেষ (${bn(pct)}%)`:''}<br>শেষে বানাবে: ${MAKE[c]}</span></a>`;
@@ -34,14 +34,14 @@ function overview(c){
   const d=doneCount(c),n=L[c].length,pct=n?Math.round(d/n*100):0;
   const next=L[c].find(x=>!done[c+'/'+x.id])||L[c][0];
   $('overview').innerHTML=`
-  <p><a class="backlink" href="#course">← সব কোর্সে ফিরো</a></p><p class="tag">কোর্স</p><h2>${NAMES[c]}</h2><p class="lead">${DESC[c]}</p>
+  <p><a class="backlink" href="/courses/">← সব কোর্সে ফিরো</a></p><p class="tag">কোর্স</p><h2>${NAMES[c]}</h2><p class="lead">${DESC[c]}</p>
   <p>শেষে বানাবে: <b style="color:var(--ink)">${MAKE[c]}</b></p>
   <div class="progress" style="max-width:480px"><i style="width:${pct}%"></i></div>
   <p class="meta" style="color:var(--muted)">${bn(d)}/${bn(n)} মডিউল শেষ (${bn(pct)}%)</p>
-  ${next?`<p><a class="btn hot" href="#course/${c}/${next.id}">${d?'যেখানে ছিলে সেখান থেকে শুরু':'প্রথম মডিউল শুরু করো'} »</a>
-  <a class="btn" href="#${c}">${NAMES[c]} এডিটরে কোড লেখো</a></p>`:''}
+  ${next?`<p><a class="btn hot" href="/${c}/${next.id}/">${d?'যেখানে ছিলে সেখান থেকে শুরু':'প্রথম মডিউল শুরু করো'} »</a>
+  <a class="btn" href="/editor/${c}/">${NAMES[c]} এডিটরে কোড লেখো</a></p>`:''}
   <div class="modlist">${L[c].map((x,i)=>`
-    <a class="mod ${done[c+'/'+x.id]?'done':''}" href="#course/${c}/${x.id}">
+    <a class="mod ${done[c+'/'+x.id]?'done':''}" href="/${c}/${x.id}/">
       <span class="no">${done[c+'/'+x.id]?'✔':bn(i+1)}</span>
       <span class="grow"><b>${esc(x.title)}</b>
       <span class="meta">${esc(x.level)} · আনুমানিক ${bn(x.mins||15)} মিনিট${i===n-1?' · ⭐ প্রজেক্ট':''}</span></span>
@@ -82,8 +82,8 @@ function codeBlock(c,code,label){
   return `<div class="block"><div><span>${label||NAMES[c]}</span><button data-copy>কপি</button></div><pre>${highlight(code,c)}</pre></div>`;
 }
 function lesson(c,i){
-  const x=L[c][i],url=n=>'#course/'+c+'/'+L[c][n].id,base=url(i);let lv='';
-  $('side').innerHTML=`<a href="#course/${c}">← ${NAMES[c]} কোর্স</a>`+L[c].map((l,n)=>
+  const x=L[c][i],url=n=>'/'+c+'/'+L[c][n].id+'/',base=url(i).slice(0,-1);let lv='';
+  $('side').innerHTML=`<a href="/${c}/">← ${NAMES[c]} কোর্স</a>`+L[c].map((l,n)=>
     (l.level!==lv?`<small>${lv=l.level}</small>`:'')+
     `<a href="${url(n)}" ${n===i?'aria-current="page"':''}>${done[c+'/'+l.id]?'✔ ':''}${bn(n+1)}. ${esc(l.title)}</a>`).join('');
   const paras=a=>(a||[]).map(s=>`<p>${esc(s)}</p>`).join('');
@@ -94,18 +94,18 @@ function lesson(c,i){
   ${paras(x.story)}
   <h2>এটা কী, কেন লাগে</h2>${paras(x.what)}
   <h2>প্রথম উদাহরণ</h2>${codeBlock(c,x.ex)}
-  <p><a class="btn hot" href="${base}/try">নিজে চালিয়ে দেখো »</a></p>
+  <p><a class="btn hot" href="${base}/try/">নিজে চালিয়ে দেখো »</a></p>
   <h2>ধরে ধরে বুঝি</h2><ul>${(x.line||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
   ${x.ex2?`<h2>আরেকটা বাস্তব উদাহরণ</h2>${x.ex2note?`<p>${esc(x.ex2note)}</p>`:''}${codeBlock(c,x.ex2)}`:''}
   ${x.try2?.length?`<h2>নিজে বদলে দেখো</h2><ol>${x.try2.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
-  <p><a class="btn" href="${base}/try">এডিটরে গিয়ে বদলাও »</a></p>`:''}
+  <p><a class="btn" href="${base}/try/">এডিটরে গিয়ে বদলাও »</a></p>`:''}
   ${x.mistakes?.length?`<h2>সাধারণ ভুল</h2>${x.mistakes.map(m=>`
     <div class="mistake"><p><b style="color:#ff8089">✖ ভুল:</b></p>${codeBlock(c,m.bad)}
     <p><b style="color:var(--green)">✔ ঠিক:</b></p>${codeBlock(c,m.good)}
     <p>${esc(m.note)}</p></div>`).join('')}`:''}
   ${x.remember?`<div class="remember"><b>মনে রাখার কৌশল:</b> ${esc(x.remember)}</div>`:''}
   <h2>এবার তুমি করো</h2><p>${esc(x.task)}</p>
-  <p><a class="btn hot" href="${base}/practice">অনুশীলন শুরু করো »</a></p>
+  <p><a class="btn hot" href="${base}/practice/">অনুশীলন শুরু করো »</a></p>
   ${x.quiz?.length?`<h2>ছোট কুইজ</h2>${x.quiz.map((q,qi)=>`
     <div class="quiz"><p><b>${bn(qi+1)}. ${esc(q.q)}</b></p>
     ${q.opts.map((o,oi)=>`<button data-quiz="${qi}" data-opt="${oi}">${esc(o)}</button>`).join('')}
@@ -115,7 +115,7 @@ function lesson(c,i){
   <p><button class="btn ${done[c+'/'+x.id]?'':'hot'}" id="markDone">${done[c+'/'+x.id]?'✔ এই মডিউল শেষ করা আছে':'এই মডিউল শেষ করলাম ✔'}</button></p>
   <div class="lesson-nav">
     ${i>0?`<a class="btn" href="${url(i-1)}">← আগের: ${esc(L[c][i-1].title)}</a>`:'<span></span>'}
-    ${i<L[c].length-1?`<a class="btn hot" href="${url(i+1)}">পরের: ${esc(L[c][i+1].title)} »</a>`:`<a class="btn hot" href="#course/${c}">কোর্স শেষ — তালিকায় ফিরো ✔</a>`}
+    ${i<L[c].length-1?`<a class="btn hot" href="${url(i+1)}">পরের: ${esc(L[c][i+1].title)} »</a>`:`<a class="btn hot" href="/${c}/">কোর্স শেষ — তালিকায় ফিরো ✔</a>`}
   </div>
   <!-- AD: lesson-bottom --><div class="ad-slot" data-ad="lesson-bottom" hidden></div>`;
   $('lesson').querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{
@@ -250,8 +250,26 @@ addEventListener('message',e=>{
 
 /* ---------- routing ---------- */
 function route(){
-  const p=location.hash.slice(1).split('/');
-  const free=Object.hasOwn(L,p[0]),isWeb=p[0]==='web',inCourse=p[0]==='course';
+  // পুরনো hash লিংক (#course/html/intro) আসল URL-এ পাঠাও
+  const h=location.hash.slice(1);
+  if(h&&h!=='home'){
+    const hp=h.split('/');
+    let dest='/';
+    if(hp[0]==='course'&&hp[1])dest='/'+hp.slice(1).join('/')+'/';
+    else if(hp[0]==='course')dest='/courses/';
+    else if(hp[0]==='web')dest='/web/';
+    else if(Object.hasOwn(L,hp[0]))dest='/editor/'+hp[0]+'/';
+    if(dest!==location.pathname){location.replace(dest);return;}
+  }
+  const seg=location.pathname.split('/').filter(Boolean);
+  let p;
+  if(seg.length===0)p=['home'];
+  else if(seg[0]==='courses')p=['course'];
+  else if(seg[0]==='web')p=['web'];
+  else if(seg[0]==='editor')p=[seg[1]];
+  else if(Object.hasOwn(L,seg[0]))p=['course',seg[0],seg[1],seg[2]];
+  else p=['home'];
+  const free=seg[0]==='editor'&&Object.hasOwn(L,p[0]),isWeb=p[0]==='web',inCourse=p[0]==='course';
   const [,c,id,m]=p,course=inCourse&&Object.hasOwn(L,c);
   const i=course?Math.max(0,L[c].findIndex(x=>x.id===id)):0;
   const isLesson=course&&!!id&&L[c].some(x=>x.id===id);
@@ -265,9 +283,9 @@ function route(){
   $('side').classList.remove('show');
   document.body.classList.remove('show-out');
   document.querySelectorAll('#labTabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab==='code'));
-  const nav=free?p[0]:isWeb?'web':inCourse?'course':'home';
+  const navPath=free?'/editor/'+p[0]+'/':isWeb?'/web/':inCourse?'/courses/':'/';
   document.querySelectorAll('header nav a').forEach(a=>
-    a.hash==='#'+nav?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+    new URL(a.href).pathname===navPath?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   const on=document.querySelector('header nav a[aria-current]');
   if(on)on.parentElement.scrollLeft=on.offsetLeft-on.parentElement.offsetLeft-60;
   runId++;
@@ -284,7 +302,7 @@ function route(){
       free?'এখানে নিজের '+NAMES[lang]+' কোড লিখে "রান করো" চাপো। কোড এই ব্রাউজারেই সেভ থাকবে।':
       m==='try'?'কোড বদলাও, তারপর "রান করো" চাপো। ভয় নেই — ভাঙলে "আবার শুরু" আছে।':cur.task;
     $('back').hidden=free||isWeb;
-    if(isLab)$('back').href='#course/'+c+'/'+cur.id;
+    if(isLab)$('back').href='/'+c+'/'+cur.id+'/';
     $('hintBtn').hidden=mode!=='practice';$('hint').hidden=true;
     $('webTabs').hidden=!isWeb;
     $('codeLabel').textContent=isWeb?'কোড — '+webTab.toUpperCase():'কোড — '+NAMES[lang];
@@ -355,7 +373,7 @@ var CLFX=(function(){
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const AV={html:['</>','#14b8a6'],css:['{ }','#9b4dea'],js:['JS','#f08c16'],python:['Py','#3b72ee']};
   const ALL=ORDER.flatMap(c=>L[c].map(x=>({c,x})));
-  const href=({c,x})=>`#course/${c}/${x.id}`;
+  const href=({c,x})=>`/${c}/${x.id}/`;
 
   $('allMods').textContent=$('modTotal').textContent=bn(ALL.length);
   $('quizTotal').textContent=bn(ALL.reduce((s,m)=>s+(m.x.quiz?.length||0),0));
@@ -385,7 +403,7 @@ var CLFX=(function(){
     const list=mixed.filter((_,i)=>Math.floor(i/4)%2===k);
     $(id).innerHTML=list.map(m=>mcard(m)).join('')+list.map(m=>mcard(m,true)).join('');});
 
-  $('waveCards').innerHTML=ORDER.map((c,i)=>`<a class="wcard" href="#course/${c}">
+  $('waveCards').innerHTML=ORDER.map((c,i)=>`<a class="wcard" href="/${c}/">
     <span class="avatar" style="background:${AV[c][1]}">${esc(AV[c][0])}</span><b>${NAMES[c]}</b><small>ধাপ ${bn(i+1)} · ${bn(L[c].length)} মডিউল</small></a>`).join('');
 
   /* ভাষা বাছাই */
@@ -396,10 +414,10 @@ var CLFX=(function(){
     $('genreList').innerHTML=L[c].slice(0,4).map((x,n)=>`<a href="${href({c,x})}" style="animation-delay:${n*.09}s">
       <span><b>${esc(x.title)}</b><small>${esc(x.level)} · ${bn(x.mins||15)} মিনিট</small></span><span class="play">▶</span></a>`).join('');
     const old=$('genreCard'),card=old.cloneNode(false);
-    card.className='genre-card g-'+c;card.href='#course/'+c;
+    card.className='genre-card g-'+c;card.href='/'+c+'/';
     card.innerHTML=`<i>${esc(AV[c][0])}</i><b>${NAMES[c]}</b><span>শেষে বানাবে: ${MAKE[c]}</span>`;
     old.replaceWith(card);
-    $('genreStart').href='#course/'+c;
+    $('genreStart').href='/'+c+'/';
   }
   $('genrePills').innerHTML=ORDER.map(c=>`<button type="button">#${NAMES[c]}</button>`).join('');
   [...$('genrePills').children].forEach((b,i)=>b.onclick=()=>genre(i));
