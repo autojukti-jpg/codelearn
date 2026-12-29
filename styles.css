@@ -405,3 +405,6 @@ a.card:hover{transform:translateY(-6px);border-color:var(--coral);box-shadow:0 2
 .rise{opacity:0}
 .rise.in{animation:riseIn 1.15s cubic-bezier(.22,.61,.21,1) both}
 @media(max-width:640px){.goal{flex-wrap:wrap}.goal .owner{margin-left:0}}
+
+.backlink{display:inline-block;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:8px 20px;font-weight:700;color:var(--ink);margin-bottom:16px;transition:all .55s cubic-bezier(.22,.61,.21,1)}
+.backlink:hover{border-color:var(--coral);color:var(--coral-d);transform:translateX(-4px)}

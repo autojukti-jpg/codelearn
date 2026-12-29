@@ -34,7 +34,7 @@ function overview(c){
   const d=doneCount(c),n=L[c].length,pct=n?Math.round(d/n*100):0;
   const next=L[c].find(x=>!done[c+'/'+x.id])||L[c][0];
   $('overview').innerHTML=`
-  <p class="tag">কোর্স</p><h2>${NAMES[c]}</h2><p class="lead">${DESC[c]}</p>
+  <p><a class="backlink" href="#course">← সব কোর্সে ফিরো</a></p><p class="tag">কোর্স</p><h2>${NAMES[c]}</h2><p class="lead">${DESC[c]}</p>
   <p>শেষে বানাবে: <b style="color:var(--ink)">${MAKE[c]}</b></p>
   <div class="progress" style="max-width:480px"><i style="width:${pct}%"></i></div>
   <p class="meta" style="color:var(--muted)">${bn(d)}/${bn(n)} মডিউল শেষ (${bn(pct)}%)</p>
