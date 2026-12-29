@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230B1220'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23FF6A1A' font-family='monospace' font-weight='bold'%3E%3C/%3E%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <!-- AdSense: সাইট লাইভ + approve হওয়ার পর এখানে verification meta / ad code বসবে। এখন কোনো ad code নাই। -->
 </head>
@@ -18,137 +18,133 @@
 <header>
   <div class="wrap">
     <button id="menu" aria-label="পাঠের তালিকা">☰</button>
-    <a class="logo" href="#home">C<span>ode</span><i>L<span>earn</span></i></a>
+    <a class="logo" href="#home" aria-label="CodeLearn হোম"><span class="mark">&lt;/&gt;</span><span class="word">code<br>learn</span></a>
     <nav aria-label="প্রধান মেনু">
-      <a href="#home">হোম</a>
-      <a href="#course">কোর্স</a>
-      <a href="#html">HTML</a>
-      <a href="#css">CSS</a>
-      <a href="#js">JS</a>
-      <a href="#python">Python</a>
-      <a href="#web">ওয়েবসাইট বানাও</a>
+      <a href="#home">হোম</a><a href="#course">কোর্স</a><a href="#html">HTML</a><a href="#css">CSS</a><a href="#js">JS</a><a href="#python">Python</a><a href="#web">ওয়েবসাইট বানাও</a>
     </nav>
+    <div class="icons">
+      <button type="button" id="searchBtn" aria-label="পাঠ খোঁজো"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+      <a href="#web" aria-label="কোড এডিটর"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></a>
+      <a href="#course" aria-label="আমার অগ্রগতি"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a>
+    </div>
   </div>
 </header>
+
+<dialog id="search" aria-label="পাঠ খোঁজো">
+  <div class="s-top"><input id="q" type="search" placeholder="যেমন: loop, ফর্ম, রং, function" autocomplete="off" aria-label="পাঠ খোঁজো"><button type="button" id="qClose" aria-label="বন্ধ করো">✕</button></div>
+  <div id="qRes"></div>
+</dialog>
 
 <main>
   <!-- HOME -->
   <div id="p-home" class="page">
-    <section class="hero"><div class="wrap hero-grid">
-      <div>
-        <p class="tag">বাংলায় · ফ্রি · ফোনেই চলবে</p>
-        <h1>Welcome to<br><span class="blue">CodeLearn</span></h1>
-        <p class="lead">শূন্য থেকে কোড শেখো — HTML, CSS, JavaScript আর Python, সহজ বাংলায় উদাহরণ আর হাতে-কলমে অনুশীলনসহ। 💎</p>
-        <p><a class="btn hot" href="#course">Get Started</a> <a class="btn ghost" href="#html">কোড লিখে দেখো</a></p>
-        <div class="hero-stats">
-          <div><b data-count="4">০</b><span>কোর্স</span></div>
-          <div><b data-count="40">০</b><span>মডিউল</span></div>
-          <div><b><span data-count="100">০</span>%</b><span>বাংলা ব্যাখ্যা</span></div>
+    <section class="hero"><div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <h1><span class="line">Welcome <span class="tri" aria-hidden="true"></span></span><span class="line">to <span class="blue">CodeLearn</span></span></h1>
+          <p class="lead">বাংলায় কোড শেখার ফ্রি জায়গা 💎<br>পড়ো, লিখো, চালিয়ে দেখো।</p>
+          <p class="intro-btn"><a class="btn hot" href="#course">Get Started</a></p>
         </div>
+        <div class="wall" id="wall" aria-hidden="true"></div>
       </div>
-      <div class="tilt-wrap" aria-hidden="true">
-        <div class="tilt t1"><b>HTML</b><pre>&lt;h1&gt;আমার পেজ&lt;/h1&gt;
-&lt;p&gt;প্রথম লেখা&lt;/p&gt;</pre></div>
-        <div class="tilt t2"><b>CSS</b><pre>h1 { color: coral; }
-button { padding: 10px; }</pre></div>
-        <div class="tilt t3"><b>JavaScript</b><pre>let n = 0;
-n = n + 1;
-console.log(n);</pre></div>
-        <div class="tilt t4"><b>Python</b><pre>for day in range(1, 31):
-    print("দিন", day)</pre></div>
+      <div class="hero-row">
+        <a class="hstat" href="#course"><span class="ring"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg></span><span><small>তোমার শেষ করা মডিউল</small><b><span id="myDone">০</span> / <span id="allMods">৪০</span></b></span></a>
+        <a class="hstat" href="#web"><span class="sq coral">&lt;/&gt;</span><span><b>এখনই কোড লেখো</b><small>ব্রাউজারেই রান হয়</small></span></a>
+        <button type="button" class="hstat" data-search><span class="sq indigo"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><span><b>পাঠ খোঁজো</b><small>৪টা ভাষার সব মডিউল</small></span></button>
       </div>
     </div></section>
 
-    <section><div class="wrap">
+    <section class="features"><div class="wrap">
       <div class="feat3">
-        <div class="feat"><span class="ic blue-bg">📖</span><h3>পড়ো সহজ বাংলায়</h3><p>বাচ্চাকে বোঝানোর মতো গল্প আর বাস্তব উদাহরণ দিয়ে প্রতিটা পাঠ।</p></div>
-        <div class="feat"><span class="ic violet-bg">💡</span><h3>নিজে চালিয়ে দেখো</h3><p>প্রতিটা উদাহরণ এডিটরে বদলাও, রান করো — ভুল হলে বাংলায় বুঝিয়ে দেবো।</p></div>
-        <div class="feat"><span class="ic teal-bg">🛠️</span><h3>নিজের প্রজেক্ট বানাও</h3><p>প্রোফাইল পেজ, ক্যালকুলেটর, গেম — শেখা শেষে হাতে থাকবে আসল কাজ।</p></div>
+        <div class="feat" data-rv><span class="ic blue-bg"><svg viewBox="0 0 24 24"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14"/></svg></span><h3>পড়ো সহজ বাংলায়</h3><p>গল্প আর বাস্তব উদাহরণ দিয়ে প্রতিটা পাঠ বোঝানো।</p></div>
+        <div class="feat" data-rv="120"><span class="ic violet-bg"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11c1 1 1 2 1 2h4s0-1 1-2a6 6 0 0 0-3-11z"/></svg></span><h3>নিজে চালিয়ে দেখো</h3><p>উদাহরণ বদলাও, রান করো। ভুল হলে বাংলায় বুঝিয়ে দেবে।</p></div>
+        <div class="feat" data-rv="240"><span class="ic sky-bg"><svg viewBox="0 0 24 24"><path d="M14 6a4 4 0 0 0-5 5l-6 6 4 4 6-6a4 4 0 0 0 5-5l-3 3-3-1-1-3z"/></svg></span><h3>নিজের প্রজেক্ট বানাও</h3><p>প্রোফাইল পেজ, ক্যালকুলেটর, গেম — কোর্স শেষে আসল কাজ।</p></div>
       </div>
-      <p class="center"><a class="btn hot" href="#course">Register Now — ফ্রি</a></p>
+      <p class="center" data-rv><a class="btn hot" href="#course">শেখা শুরু করো — ফ্রি</a></p>
     </div></section>
 
-    <section><div class="wrap">
-      <h2 class="center">৪টা কোর্স, ৪০টা মডিউল<br><span class="blue">শেখার জন্য তৈরি</span></h2>
-      <div class="tiles" id="tiles"></div>
-    </div></section>
+    <section class="showcase">
+      <h2 class="center" data-rv><span id="modTotal">৪০</span>টা মডিউল আছে<br>এখনই <span class="blue">দেখে নাও</span></h2>
+      <div class="marquee" data-rv="120"><div class="track" id="row1"></div></div>
+      <div class="marquee rev" data-rv="220"><div class="track" id="row2"></div></div>
+    </section>
 
     <!-- ad-slot: home-middle (AdSense approve হলে এখানে unit বসবে) -->
     <div class="ad-slot" hidden></div>
 
-    <section><div class="wrap split">
-      <div class="editor-mock" aria-hidden="true">
-        <div class="mock-head"><i></i><i></i><i></i><span>editor — Python</span></div>
-        <pre><span class="k">for</span> day <span class="k">in</span> <span class="b">range</span>(<span class="n">1</span>, <span class="n">31</span>):
-    <span class="b">print</span>(<span class="s">"আজকে শিখলাম, দিন"</span>, day)
-<span class="c"># আউটপুট: আজকে শিখলাম, দিন 1 ...</span></pre>
-        <span class="mock-play">▶</span>
+    <section class="freedom"><div class="wrap split">
+      <div class="studio" data-rv>
+        <div class="poster">
+          <div class="win">
+            <div class="mock-head"><i></i><i></i><i></i><span>editor — Python</span></div>
+            <pre id="typer" aria-label="Python উদাহরণ"></pre>
+            <div class="term" id="term"></div>
+          </div>
+        </div>
+        <a class="blob" href="#python" aria-label="Python এডিটর খোলো">▶</a>
+        <div class="toolbar"><a href="#html">&lt;/&gt;</a><a href="#css">{ }</a><a href="#js">JS</a><a href="#python">Py</a></div>
+        <div class="chip q"><b>প্রশ্ন</b><small>১ থেকে ৩ পর্যন্ত গোনো</small></div>
+        <div class="chip r"><b>ফলাফল</b><small>✔ ঠিক হয়েছে</small></div>
+        <svg class="link" viewBox="0 0 70 150" aria-hidden="true"><path d="M2 8H60V140H8"/><path class="head" d="m55 70 5 9 5-9zM16 135l-9 5 9 5z"/></svg>
+        <div class="ruler"><i></i></div>
       </div>
-      <div>
-        <h2>Freedom for<br>your creative<br>ideas<span class="dot">.</span></h2>
+      <div class="free-text" data-rv="150">
+        <h2 class="big">Freedom for<br>your creative<br>ideas<span class="dot">.</span></h2>
         <p>শুধু পড়া না — এখানে কোড লিখলেই সাথে সাথে ফল দেখবে। ওয়েবসাইট, গেম, হিসাবের প্রোগ্রাম — মাথায় যা আসে বানিয়ে ফেলো।</p>
-        <p><a class="btn hot" href="#web">Get Started</a> <a class="btn ghost" href="#course">▶ কীভাবে কাজ করে?</a></p>
+        <p class="btns"><a class="btn hot" href="#web">Get Started</a> <a class="how" href="#course/html"><span>▶</span> কীভাবে শিখবো?</a></p>
         <ul class="mini3">
-          <li>✔ ফোনেই কোড রান হয়</li><li>✔ ভুল বাংলায় বোঝানো</li><li>✔ নিজের গতিতে শেখা</li>
+          <li><span class="sq indigo">📱</span>ফোনেই কোড<br>রান হয়</li><li><span class="sq coral">✍️</span>ভুল বাংলায়<br>বোঝানো</li><li><span class="sq green">⏱️</span>নিজের গতিতে<br>শেখা</li>
         </ul>
       </div>
     </div></section>
 
+    <section class="creators">
+      <div class="wrap">
+        <h2 class="center" data-rv>৪টা ভাষা শেখো<br>ধাপে ধাপে, নিজের গতিতে</h2>
+        <div class="orbit">
+          <i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i><i class="peach-box"></i>
+          <svg class="waveline" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0,100 C160,20 300,150 480,90 S760,10 900,80 1090,130 1200,60"/></svg>
+          <span class="bub b1"></span><span class="bub b2"></span><span class="bub b3"></span><span class="bub b4"></span><span class="bub b5"></span><span class="bub b6"></span>
+          <div class="wave-cards" id="waveCards"></div>
+        </div>
+      </div>
+    </section>
+
     <section><div class="wrap">
-      <h2 class="center">The best platform<br><span class="muted-sm">নতুনদের জন্য সাজানো</span></h2>
+      <h2 class="center" data-rv>The best platform</h2>
+      <p class="center sub" data-rv="80">🌿 নতুনদের জন্য সাজানো — যা লাগে সব এক জায়গায়</p>
       <div class="bento">
-        <div class="bento-card lavender"><small>যেকোনো ডিভাইসে</small><h3>ফোনের ব্রাউজারেই<br>সব চলবে!</h3><a href="#html">Learn more →</a></div>
-        <div class="bento-card peach"><small>পাঠ</small><h3>প্রতিটা পাঠে উদাহরণ,<br>অনুশীলন আর কুইজ</h3><a href="#course">Learn more →</a></div>
-        <div class="bento-card mint"><small>কোর্স</small><h3>HTML, CSS, JS, Python<br>এক জায়গায়</h3><a href="#course">Learn more →</a></div>
-        <div class="bento-card cream"><small>ফিচার</small><h3>Hint, progress আর<br>বাংলা error বোঝানো</h3><a href="#web">Learn more →</a></div>
+        <a class="bento-card lavender" href="#web" data-rv><small>যেকোনো ডিভাইসে</small><h3>ব্রাউজারেই কোড<br>লেখো আর চালাও!</h3><span class="more">এডিটর খোলো</span><svg viewBox="0 0 100 100"><circle cx="70" cy="40" r="9"/><path d="M45 92q8-22 25-10t24-6"/></svg></a>
+        <a class="bento-card peach" href="#course" data-rv="120"><small>পাঠ</small><h3><span id="quizTotal">১২০</span>টা কুইজ প্রশ্ন আর<br>প্রতি পাঠে অনুশীলন</h3><span class="more">কোর্স দেখো</span><svg viewBox="0 0 120 100"><path class="thick" d="M20 90a70 70 0 0 1 70-70"/><path class="fill" d="M45 90 95 40v50z"/><path d="M62 10l6-6 6 6 6-6 6 6 6-6 6 6"/></svg></a>
+        <a class="bento-card mint" href="#course" data-rv="80"><small>ভাষা</small><h3>HTML, CSS, JS, Python<br>এক প্ল্যাটফর্মে</h3><span class="more">বেছে নাও</span><svg viewBox="0 0 200 100"><path class="fill" d="M40 100 100 35q18-16 36 0l64 65z"/><path d="M70 100q30-60 60-30t70-20"/><circle class="solid" cx="60" cy="48" r="9"/></svg></a>
+        <a class="bento-card cream" href="#js" data-rv="200"><small>ফিচার</small><h3>Hint, progress আর<br>বাংলা error বার্তা</h3><span class="more arrow">↗</span></a>
       </div>
     </div></section>
 
-    <section><div class="wrap">
-      <h2 class="center">Choose your favorite<br><span class="blue">language</span> ✨</h2>
-      <div class="road" id="road"></div>
-      <div class="cards" id="cards" style="margin-top:16px"></div>
-    </div></section>
-
-
-    <section><div class="wrap">
-      <h2 class="center">Enjoy learning with<br>our <span class="blue">4 languages</span></h2>
-      <div class="wave">
-        <span class="dot-deco" style="left:12%;top:8px;background:#6c4dff"></span>
-        <span class="dot-deco" style="right:16%;top:26px;background:#ff6a4d;animation-delay:1s"></span>
-        <span class="dot-deco" style="left:30%;bottom:6px;background:#2f5bff;animation-delay:1.8s"></span>
-        <svg viewBox="0 0 1000 120" preserveAspectRatio="none"><path d="M0,70 C180,10 340,120 520,60 C700,0 850,110 1000,50" fill="none" stroke="#c7cdf5" stroke-width="2"/></svg>
-        <div class="wave-cards" id="waveCards"></div>
-      </div>
-    </div></section>
-
-    <section><div class="wrap"><div class="genre">
-      <h2 class="center">Choose your <span class="blue">favorite</span><br><span class="blue">language</span> ✨</h2>
-      <div class="pills" id="genrePills"></div>
-      <div class="genre-grid">
-        <div class="genre-list" id="genreList"></div>
-        <div class="genre-card" id="genreCard"></div>
-      </div>
-      <p class="center" style="margin-top:24px"><a class="btn hot" id="genreStart" href="#course/html">Start learning</a></p>
+    <section><div class="wrap"><div class="genre" data-rv>
+      <h2 class="center">Choose your <span class="blue">favorite</span><br><span class="blue">coding</span> language ✨</h2>
+      <div class="pill-row"><button type="button" class="arw" id="gPrev" aria-label="আগের ভাষা">‹</button><div class="pills" id="genrePills"></div><button type="button" class="arw" id="gNext" aria-label="পরের ভাষা">›</button></div>
+      <div class="genre-grid"><div class="genre-list" id="genreList"></div><a class="genre-card" id="genreCard"></a></div>
+      <p class="center genre-go"><a class="btn hot" id="genreStart" href="#course/html">শেখা শুরু করো ▶</a></p>
     </div></div></section>
 
-    <section><div class="wrap">
-      <h2>ভয় পাওয়ার কিছু নেই</h2>
-      <ul class="plain">
-        <li>💻 কম্পিউটার না থাকলেও <b>ফোনেই</b> সব চলবে — কোড লেখা, রান করা, সব।</li>
-        <li>🔤 ইংরেজি অল্প জানলেই হবে — ব্যাখ্যা পুরো বাংলায়, শুধু কোডের শব্দগুলো ইংরেজি।</li>
-        <li>🧮 অঙ্কে ভালো হওয়া লাগবে না — যোগ-বিয়োগ জানলেই শুরু করা যায়।</li>
-        <li>⏰ প্রতিদিন ২০–৩০ মিনিটই যথেষ্ট। তাড়াহুড়া নেই, নিজের গতিতে শেখো।</li>
-      </ul>
-    </div></section>
+    <section class="mistakes">
+      <div class="wrap head-row" data-rv>
+        <h2>সাধারণ ভুল,<br>সহজ সমাধান</h2>
+        <div><button type="button" class="arw" id="mPrev" aria-label="আগেরটা">‹</button><button type="button" class="arw" id="mNext" aria-label="পরেরটা">›</button></div>
+      </div>
+      <div class="slider" id="slider" data-rv="120"></div>
+    </section>
 
-    <section><div class="wrap">
-      <h2>সাধারণ প্রশ্ন</h2>
-      <details><summary>এটা কি ফ্রি?</summary><p>হ্যাঁ, সব পাঠ, এডিটর আর অনুশীলন ফ্রি।</p></details>
+    <section><div class="wrap faq">
+      <h2 data-rv>সাধারণ প্রশ্ন</h2>
+      <div data-rv="100">
+      <details><summary>এটা কি ফ্রি?</summary><p>হ্যাঁ, সব পাঠ, এডিটর আর অনুশীলন ফ্রি। অ্যাকাউন্টও লাগে না।</p></details>
+      <details><summary>কম্পিউটার না থাকলে?</summary><p>ফোনের ব্রাউজারেই কোড লেখা আর রান করা যায়। Python চালাতে ইন্টারনেট লাগে।</p></details>
+      <details><summary>ইংরেজি বা অঙ্কে দুর্বল হলে?</summary><p>ব্যাখ্যা পুরো বাংলায়, শুধু কোডের শব্দগুলো ইংরেজি। যোগ-বিয়োগ জানলেই শুরু করা যায়।</p></details>
       <details><summary>কোনটা দিয়ে শুরু করবো?</summary><p>ওয়েবসাইট বানাতে চাইলে HTML দিয়ে। প্রোগ্রামিংয়ের ভিত গড়তে চাইলে Python দিয়েও শুরু করা যায়।</p></details>
-      <details><summary>কতদিন লাগবে?</summary><p>প্রতিদিন অল্প করে পড়লে একটা কোর্স শেষ করতে মোটামুটি ২–৪ সপ্তাহ। এটা আনুমানিক — নিজের গতিই আসল।</p></details>
-      <details><summary>ভুল হলে কী হবে?</summary><p>ভুল হওয়াই শেখার অংশ। এডিটর ভুলের লাইন লাল করে দেখাবে আর বাংলায় বলবে কী ঠিক করতে হবে।</p></details>
-      <p style="margin-top:22px"><a class="btn hot" href="#course">এবার শুরু করো »</a></p>
+      <details><summary>কতদিন লাগবে?</summary><p>প্রতিদিন ২০–৩০ মিনিট পড়লে একটা কোর্স মোটামুটি ২–৪ সপ্তাহ। এটা আনুমানিক — নিজের গতিই আসল।</p></details>
+      </div>
     </div></section>
   </div>
 
@@ -217,17 +213,19 @@ console.log(n);</pre></div>
 </main>
 
 <footer><div class="wrap">
-  <p><b>CodeLearn</b> — বাংলায় কোড শেখার ফ্রি জায়গা। HTML, CSS, JavaScript, Python।</p>
-  <p><a href="about.html">আমাদের সম্পর্কে</a> · <a href="privacy.html">গোপনীয়তা নীতি</a> · <a href="contact.html">যোগাযোগ</a></p>
-  <p class="muted">© <span id="year"></span> CodeLearn</p>
+  <div class="f-top">
+    <div><a class="logo" href="#home"><span class="mark">&lt;/&gt;</span><span class="word">code<br>learn</span></a><p>বাংলায় কোড শেখার ফ্রি জায়গা।<br>পরিচালনায়: AutoJukti টিম</p></div>
+    <div class="f-links"><a href="#course">সব কোর্স</a><a href="about.html">আমাদের সম্পর্কে</a><a href="#web">কোড এডিটর</a><a href="privacy.html">গোপনীয়তা নীতি</a><a href="contact.html">যোগাযোগ</a></div>
+  </div>
+  <p class="muted">© <span id="year">2026</span> CodeLearn</p>
 </div></footer>
 
-<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
-<script src="data/html.js"></script>
-<script src="data/css.js"></script>
-<script src="data/js.js"></script>
-<script src="data/python.js"></script>
-<script src="app.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+<script defer src="data/html.js"></script>
+<script defer src="data/css.js"></script>
+<script defer src="data/js.js"></script>
+<script defer src="data/python.js"></script>
+<script defer src="app.js"></script>
 </body>
 </html>

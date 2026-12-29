@@ -21,15 +21,13 @@ function courseCard(c){
   return `<a class="card" href="#course/${c}"><b>${NAMES[c]}</b>
   <p>${DESC[c]}</p>
   <div class="progress"><i style="width:${pct}%"></i></div>
-  <span class="meta">${n}টা মডিউল · বেসিক → অ্যাডভান্সড${d?` · ${d}/${n} শেষ (${pct}%)`:''}<br>শেষে বানাবে: ${MAKE[c]}</span></a>`;
+  <span class="meta">${bn(n)}টা মডিউল · বেসিক → অ্যাডভান্সড${d?` · ${bn(d)}/${bn(n)} শেষ (${bn(pct)}%)`:''}<br>শেষে বানাবে: ${MAKE[c]}</span></a>`;
 }
 function paintHome(){
-  $('cards').innerHTML=ORDER.map(courseCard).join('');
   $('cards2').innerHTML=ORDER.map(courseCard).join('');
-  $('road').innerHTML=ORDER.map((c,i)=>`<a href="#course/${c}"><span class="step">ধাপ ${i+1}</span><b>${NAMES[c]}</b><span class="meta">${DESC[c]}</span></a>`).join('');
-  const tiles=$('tiles');
-  if(tiles)tiles.innerHTML=ORDER.map(c=>`<a class="tile ${c}" href="#course/${c}"><span class="play">▶</span><b>${NAMES[c]}</b><span>${DESC[c]}</span><span>১০ মডিউল · শেষে: ${MAKE[c]}</span></a>`).join('');
+  $('myDone').textContent=bn(ORDER.reduce((s,c)=>s+doneCount(c),0));
 }
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 
 /* ---------- course overview ---------- */
 function overview(c){
@@ -39,14 +37,14 @@ function overview(c){
   <p class="tag">কোর্স</p><h2>${NAMES[c]}</h2><p class="lead">${DESC[c]}</p>
   <p>শেষে বানাবে: <b style="color:var(--ink)">${MAKE[c]}</b></p>
   <div class="progress" style="max-width:480px"><i style="width:${pct}%"></i></div>
-  <p class="meta" style="color:var(--muted)">${d}/${n} মডিউল শেষ (${pct}%)</p>
+  <p class="meta" style="color:var(--muted)">${bn(d)}/${bn(n)} মডিউল শেষ (${bn(pct)}%)</p>
   ${next?`<p><a class="btn hot" href="#course/${c}/${next.id}">${d?'যেখানে ছিলে সেখান থেকে শুরু':'প্রথম মডিউল শুরু করো'} »</a>
   <a class="btn" href="#${c}">${NAMES[c]} এডিটরে কোড লেখো</a></p>`:''}
   <div class="modlist">${L[c].map((x,i)=>`
     <a class="mod ${done[c+'/'+x.id]?'done':''}" href="#course/${c}/${x.id}">
-      <span class="no">${done[c+'/'+x.id]?'✔':i+1}</span>
+      <span class="no">${done[c+'/'+x.id]?'✔':bn(i+1)}</span>
       <span class="grow"><b>${esc(x.title)}</b>
-      <span class="meta">${esc(x.level)} · আনুমানিক ${x.mins||15} মিনিট${i===n-1?' · ⭐ প্রজেক্ট':''}</span></span>
+      <span class="meta">${esc(x.level)} · আনুমানিক ${bn(x.mins||15)} মিনিট${i===n-1?' · ⭐ প্রজেক্ট':''}</span></span>
       <span>»</span></a>`).join('')}</div>`;
 }
 
@@ -87,10 +85,10 @@ function lesson(c,i){
   const x=L[c][i],url=n=>'#course/'+c+'/'+L[c][n].id,base=url(i);let lv='';
   $('side').innerHTML=`<a href="#course/${c}">← ${NAMES[c]} কোর্স</a>`+L[c].map((l,n)=>
     (l.level!==lv?`<small>${lv=l.level}</small>`:'')+
-    `<a href="${url(n)}" ${n===i?'aria-current="page"':''}>${done[c+'/'+l.id]?'✔ ':''}${n+1}. ${esc(l.title)}</a>`).join('');
+    `<a href="${url(n)}" ${n===i?'aria-current="page"':''}>${done[c+'/'+l.id]?'✔ ':''}${bn(n+1)}. ${esc(l.title)}</a>`).join('');
   const paras=a=>(a||[]).map(s=>`<p>${esc(s)}</p>`).join('');
   $('lesson').innerHTML=`
-  <p class="tag">${NAMES[c]} · মডিউল ${i+1} / ${L[c].length} · ${esc(x.level)} · আনুমানিক ${x.mins||15} মিনিট</p>
+  <p class="tag">${NAMES[c]} · মডিউল ${bn(i+1)} / ${bn(L[c].length)} · ${esc(x.level)} · আনুমানিক ${bn(x.mins||15)} মিনিট</p>
   <h1>${esc(x.title)}</h1>
   <div class="goals"><b>আজকে যা শিখবে</b><ul>${(x.goals||[]).map(g=>`<li>${esc(g)}</li>`).join('')}</ul></div>
   ${paras(x.story)}
@@ -109,7 +107,7 @@ function lesson(c,i){
   <h2>এবার তুমি করো</h2><p>${esc(x.task)}</p>
   <p><a class="btn hot" href="${base}/practice">অনুশীলন শুরু করো »</a></p>
   ${x.quiz?.length?`<h2>ছোট কুইজ</h2>${x.quiz.map((q,qi)=>`
-    <div class="quiz"><p><b>${qi+1}. ${esc(q.q)}</b></p>
+    <div class="quiz"><p><b>${bn(qi+1)}. ${esc(q.q)}</b></p>
     ${q.opts.map((o,oi)=>`<button data-quiz="${qi}" data-opt="${oi}">${esc(o)}</button>`).join('')}
     <p class="quiz-msg" role="status"></p></div>`).join('')}`:''}
   ${x.summary?`<h2>সারসংক্ষেপ</h2><p>${esc(x.summary)}</p>`:''}
@@ -206,10 +204,10 @@ function score(){
 const ok=()=>{if(!failed)lamp('good','✔ কোডে কোনো ভুল নেই।');score()};
 function fail(m,n){
   failed=true;out(m+'\n');
-  const bn=banglaError(m);if(bn)out('👉 '+bn+'\n');
+  const why=banglaError(m);if(why)out('👉 '+why+'\n');
   $('log').classList.add('err');
   if(n)mark(n);
-  lamp('bad','✖ '+(n?n+' নম্বর লাইনে':'কোডে')+' ভুল আছে। '+(bn||''));
+  lamp('bad','✖ '+(n?bn(n)+' নম্বর লাইনে':'কোডে')+' ভুল আছে। '+why);
   score();
 }
 function run(){
@@ -264,9 +262,12 @@ function route(){
   $('menu').classList.toggle('on',isLesson&&!isLab);
   $('side').classList.remove('show');
   document.body.classList.remove('show-out');
+  document.querySelectorAll('#labTabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab==='code'));
   const nav=free?p[0]:isWeb?'web':inCourse?'course':'home';
   document.querySelectorAll('header nav a').forEach(a=>
     a.hash==='#'+nav?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  const on=document.querySelector('header nav a[aria-current]');
+  if(on)on.parentElement.scrollLeft=on.offsetLeft-on.parentElement.offsetLeft-60;
   runId++;
   if(course&&!isLesson)overview(c);
   if(isLesson&&!isLab)lesson(c,i);
@@ -293,7 +294,8 @@ function route(){
     if(mode!=='practice')run();
     else{unmark();$('log').textContent='';$('frame').srcdoc='';lamp('','উত্তর লিখে "রান করো" চাপো।');}
   }
-  scrollTo(0,0);
+  scrollTo({top:0,behavior:'instant'});
+  if(window.CLFX)CLFX.page();
 }
 
 /* ---------- editor events ---------- */
@@ -320,7 +322,7 @@ $('code').onkeydown=e=>{
       t.dispatchEvent(new Event('input'));}
   }
 };
-$('run').onclick=()=>{run();if(innerWidth<=860)document.body.classList.add('show-out');
+$('run').onclick=()=>{run();if(innerWidth<=900)document.body.classList.add('show-out');
   document.querySelectorAll('#labTabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab==='out'));};
 $('reset').onclick=()=>{
   if(mode==='free'){mine[lang]=FREE[lang];keep();}
@@ -346,44 +348,118 @@ paintHome();
 addEventListener('hashchange',route);
 route();
 
-/* ===== animation: scroll reveal, counter, wave cards, genre tabs ===== */
-(function(){
-  const AV={html:['</>','#14b8a6'],css:['{ }','#a855f7'],js:['JS','#f59e0b'],python:['Py','#3b82f6']};
-  const wc=$('waveCards');
-  if(wc)wc.innerHTML=ORDER.map(c=>`<a class="wcard" href="#course/${c}">
-    <span class="avatar" style="background:${AV[c][1]}">${AV[c][0]}</span>
-    <b style="display:block">${NAMES[c]}</b><small>১০ মডিউল</small></a>`).join('');
+/* ===== হোমপেজের সাজ আর অ্যানিমেশন ===== */
+var CLFX=(function(){
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const AV={html:['</>','#14b8a6'],css:['{ }','#9b4dea'],js:['JS','#f08c16'],python:['Py','#3b72ee']};
+  const ALL=ORDER.flatMap(c=>L[c].map(x=>({c,x})));
+  const href=({c,x})=>`#course/${c}/${x.id}`;
 
-  const pills=$('genrePills');
-  function genre(c){
-    document.querySelectorAll('#genrePills button').forEach(b=>b.classList.toggle('on',b.dataset.c===c));
-    $('genreList').innerHTML=L[c].slice(0,4).map((x,i)=>
-      `<a href="#course/${c}/${x.id}" style="animation-delay:${i*0.08}s"><span><b>${esc(x.title)}</b><br>
-      <small style="color:var(--muted)">${esc(x.level)} · ${x.mins||15} মিনিট</small></span><span class="play">▶</span></a>`).join('');
-    const card=$('genreCard');
-    card.style.background={html:'linear-gradient(160deg,#14b8a6,#0f766e)',css:'linear-gradient(160deg,#a855f7,#6d28d9)',
-      js:'linear-gradient(160deg,#f59e0b,#ea580c)',python:'linear-gradient(160deg,#3b82f6,#1d4ed8)'}[c];
-    card.innerHTML=`<b>${NAMES[c]}</b><p style="color:#ffffffdd">${DESC[c]}</p><span>শেষে বানাবে: ${MAKE[c]}</span>`;
+  $('allMods').textContent=$('modTotal').textContent=bn(ALL.length);
+  $('quizTotal').textContent=bn(ALL.reduce((s,m)=>s+(m.x.quiz?.length||0),0));
+
+  /* হিরোর হেলানো কার্ড */
+  const shot=(c,inner,dark)=>`<div class="shot g-${c}"><b>${NAMES[c]}</b><div class="scr${dark?' dark':''}">${inner}</div></div>`;
+  const cols=[
+    [shot('css','<h4>সাজ</h4>রং, ফন্ট, ফাঁকা জায়গা<br><span class="fake-btn">বাটন</span>'),
+     shot('python','>>> 7 * 6\n42\n>>> len("কোড")\n3',1),
+     shot('html','<h4>ছবি আর লিংক</h4>🏞️ 🔗<br>&lt;img&gt; &lt;a&gt;'),
+     shot('js','if (mark >= 33) {\n  "পাস"\n}',1)],
+    [shot('js','<h4>কাউন্টার</h4>চাপ দিয়েছো ৫ বার<br><span class="fake-btn">+ ১</span>'),
+     shot('html','<h4>আমার পেজ</h4>আমি রাফি। কোড শিখছি।<br><u>আমার কাজ</u>'),
+     shot('python','for d in range(3):\n  print("দিন", d+1)\n\nদিন 1\nদিন 2\nদিন 3',1),
+     shot('css','h1 {\n  color: coral;\n}',1)],
+    [shot('html','&lt;h1&gt;হ্যালো&lt;/h1&gt;\n&lt;p&gt;প্রথম লেখা&lt;/p&gt;',1),
+     shot('css','<h4>Flexbox</h4>🟪 🟪 🟪<br>পাশাপাশি সাজানো'),
+     shot('js','<h4>কুইজ গেম</h4>২ + ৩ = ?<br><span class="fake-btn">৫ ✔</span>'),
+     shot('python','<h4>রেজাল্ট</h4>মোট: ২৪৫<br>গ্রেড: A')]];
+  $('wall').innerHTML='<div class="wall-in">'+cols.map(a=>`<div class="col">${a.join('')}</div>`).join('')+'</div>';
+
+  /* চলন্ত মডিউল কার্ড (দুই সারি, জোড়া করে — যাতে লুপে ফাঁক না পড়ে) */
+  const mixed=[];for(let i=0;i<10;i++)ORDER.forEach(c=>L[c][i]&&mixed.push({c,x:L[c][i],i}));
+  const mcard=(m,copy)=>`<a class="mcard g-${m.c}" href="${href(m)}"${copy?' aria-hidden="true" tabindex="-1"':''}>
+    <span class="badge">${NAMES[m.c]} · ${bn(m.i+1)}</span><pre>${esc(m.x.ex.split('\n').slice(0,3).join('\n'))}</pre><b>${esc(m.x.title)}</b><span class="play">▶</span></a>`;
+  [['row1',0],['row2',1]].forEach(([id,k])=>{
+    const list=mixed.filter((_,i)=>Math.floor(i/4)%2===k);
+    $(id).innerHTML=list.map(m=>mcard(m)).join('')+list.map(m=>mcard(m,true)).join('');});
+
+  $('waveCards').innerHTML=ORDER.map((c,i)=>`<a class="wcard" href="#course/${c}">
+    <span class="avatar" style="background:${AV[c][1]}">${esc(AV[c][0])}</span><b>${NAMES[c]}</b><small>ধাপ ${bn(i+1)} · ${bn(L[c].length)} মডিউল</small></a>`).join('');
+
+  /* ভাষা বাছাই */
+  let g=0;
+  function genre(i){
+    g=(i+ORDER.length)%ORDER.length;const c=ORDER[g];
+    document.querySelectorAll('#genrePills button').forEach((b,n)=>{b.classList.toggle('on',n===g);b.setAttribute('aria-pressed',n===g)});
+    $('genreList').innerHTML=L[c].slice(0,4).map((x,n)=>`<a href="${href({c,x})}" style="animation-delay:${n*.09}s">
+      <span><b>${esc(x.title)}</b><small>${esc(x.level)} · ${bn(x.mins||15)} মিনিট</small></span><span class="play">▶</span></a>`).join('');
+    const old=$('genreCard'),card=old.cloneNode(false);
+    card.className='genre-card g-'+c;card.href='#course/'+c;
+    card.innerHTML=`<i>${esc(AV[c][0])}</i><b>${NAMES[c]}</b><span>শেষে বানাবে: ${MAKE[c]}</span>`;
+    old.replaceWith(card);
     $('genreStart').href='#course/'+c;
   }
-  if(pills){pills.innerHTML=ORDER.map(c=>`<button data-c="${c}">#${NAMES[c]}</button>`).join('');
-    pills.querySelectorAll('button').forEach(b=>b.onclick=()=>genre(b.dataset.c));
-    genre('html');}
+  $('genrePills').innerHTML=ORDER.map(c=>`<button type="button">#${NAMES[c]}</button>`).join('');
+  [...$('genrePills').children].forEach((b,i)=>b.onclick=()=>genre(i));
+  $('gPrev').onclick=()=>genre(g-1);$('gNext').onclick=()=>genre(g+1);genre(0);
 
-  /* scroll reveal */
-  const targets=document.querySelectorAll('#p-home section > .wrap > *, .mod, #lesson > *');
-  targets.forEach((el,i)=>{el.classList.add('reveal');if(i%4===1)el.classList.add('d1');if(i%4===2)el.classList.add('d2');});
-  if(!('IntersectionObserver' in window)){targets.forEach(el=>el.classList.add('in'));}else{
-  const io=new IntersectionObserver(es=>es.forEach(e=>{
-    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.08,rootMargin:'0px 0px -40px 0px'});
-  targets.forEach(el=>io.observe(el));}
+  /* সাধারণ ভুলের স্লাইডার (পাঠ থেকেই নেওয়া) */
+  const mis=[];for(const i of [0,1,2])ORDER.forEach(c=>{const x=L[c][i],m=x?.mistakes?.[0];if(m)mis.push({c,x,m})});
+  $('slider').innerHTML=mis.map(o=>`<a class="mis" href="${href(o)}">
+    <header><span style="background:${AV[o.c][1]}">${esc(AV[o.c][0])}</span><div><b>${esc(o.x.title)}</b><small>${NAMES[o.c]}</small></div></header>
+    <pre class="bad">✖ ${esc(o.m.bad)}</pre><pre class="good">✔ ${esc(o.m.good)}</pre><p>${esc(o.m.note)}</p></a>`).join('');
+  const step=d=>{const s=$('slider'),w=s.firstElementChild.offsetWidth+18;
+    const end=s.scrollLeft>=s.scrollWidth-s.clientWidth-4;
+    if(d>0&&end)s.scrollTo({left:0,behavior:'smooth'});else s.scrollBy({left:d*w,behavior:'smooth'});};
+  $('mPrev').onclick=()=>step(-1);$('mNext').onclick=()=>step(1);
 
-  /* counter count-up (আসল সংখ্যা: ৪ কোর্স, ৪০ মডিউল) */
-  const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
-  document.querySelectorAll('[data-count]').forEach(el=>{
-    const end=+el.dataset.count;let cur=0;
-    const step=()=>{cur+=Math.max(1,Math.round(end/90));
-      if(cur>=end){el.textContent=bn(end);return;}
-      el.textContent=bn(cur);requestAnimationFrame(step);};
-    step();});
+  /* পাঠ খোঁজা */
+  const box=$('search'),q=$('q');
+  function find(){
+    const t=q.value.trim().toLowerCase();
+    const hit=ALL.filter(({c,x})=>!t||[NAMES[c],x.title,x.id,x.level,...(x.goals||[])].join(' ').toLowerCase().includes(t));
+    $('qRes').innerHTML=hit.map(m=>`<a href="${href(m)}">${esc(m.x.title)}<small>${NAMES[m.c]} · ${esc(m.x.level)}</small></a>`).join('')
+      ||'<p>কিছু পাওয়া যায়নি। অন্য শব্দ দিয়ে চেষ্টা করো।</p>';
+  }
+  const open=()=>{if(!box.open){q.value='';find();box.showModal();q.focus();}};
+  $('searchBtn').onclick=open;document.querySelector('[data-search]').onclick=open;
+  $('qClose').onclick=()=>box.close();q.oninput=find;
+  box.onclick=e=>{if(e.target===box||e.target.closest('a'))box.close()};
+
+  /* টাইপ হওয়া কোড — শুধু চোখের সামনে থাকলে চলে */
+  const SRC='for i in range(1, 4):\n    print("দিন", i)\nprint("শাবাশ!")',OUT='দিন 1\nদিন 2\nদিন 3\nশাবাশ!';
+  const typer=$('typer'),term=$('term');let n=0,seen=false,timer=0;
+  function type(){
+    timer=0;if(!seen)return;
+    n=n>SRC.length?0:n+1;
+    typer.innerHTML=highlight(SRC.slice(0,n),'python');term.textContent=n>SRC.length?OUT:'';
+    timer=setTimeout(type,n>SRC.length?3200:65);
+  }
+  if(calm){typer.innerHTML=highlight(SRC,'python');term.textContent=OUT;}
+
+  /* স্ক্রল করলে ধাপে ধাপে ভেসে ওঠা */
+  const EASE='cubic-bezier(.22,.8,.24,1)';
+  const io=new IntersectionObserver(es=>{let k=0;es.forEach(e=>{
+    if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);el.style.opacity='';
+    el.animate([{opacity:0,translate:'0 56px',scale:.97},{opacity:1,translate:'0 0',scale:1}],
+      {duration:1000,delay:(+el.dataset.rv||0)+Math.min(k++,6)*70,easing:EASE,fill:'backwards'});
+  })},{rootMargin:'0px 0px -6% 0px'});
+  function reveal(list){if(calm)return;list.forEach(el=>{el.style.opacity=0;io.observe(el)})}
+
+  /* স্ক্রিনের বাইরের সেকশন থামানো */
+  const pause=new IntersectionObserver(es=>es.forEach(e=>{
+    e.target.classList.toggle('paused',!e.isIntersecting);
+    if(e.target.classList.contains('freedom')&&!calm){seen=e.isIntersecting;if(seen&&!timer)type();}
+  }),{rootMargin:'80px'});
+  document.querySelectorAll('#p-home>section').forEach(s=>pause.observe(s));
+  reveal(document.querySelectorAll('#p-home [data-rv]'));
+
+  return{page(){
+    if(box.open)box.close();
+    const v=[...document.querySelectorAll('.page,#p-course')].find(p=>!p.hidden);
+    if(!v||v.id==='p-home'||calm)return;
+    v.classList.remove('page-in');void v.offsetWidth;v.classList.add('page-in');
+    reveal(v.querySelectorAll('.mod,.card'));
+  }};
 })();
+CLFX.page();
