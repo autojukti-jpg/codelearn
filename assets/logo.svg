@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300">
+<rect x="26" y="26" width="248" height="248" rx="34" fill="#0b1220"/>
+<circle cx="66" cy="62" r="9" fill="#ff5f57"/><circle cx="94" cy="62" r="9" fill="#febc2e"/><circle cx="122" cy="62" r="9" fill="#28c840"/>
+<path d="M112 118 L70 166 L112 214" fill="none" stroke="#7ee787" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M188 118 L230 166 L188 214" fill="none" stroke="#ff7ab2" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M162 104 L138 228" stroke="#79c0ff" stroke-width="16" stroke-linecap="round"/>
+<text x="310" y="148" font-family="JetBrains Mono, monospace" font-size="76" font-weight="700" fill="#14161f">&lt;code<tspan fill="#f0522e">learn</tspan>/&gt;</text>
+<text x="314" y="206" font-family="Hind Siliguri, sans-serif" font-size="33" font-weight="600" fill="#6b7280">বাংলায় কোড শেখো</text>
+</svg>
