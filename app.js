@@ -27,6 +27,8 @@ function paintHome(){
   $('cards').innerHTML=ORDER.map(courseCard).join('');
   $('cards2').innerHTML=ORDER.map(courseCard).join('');
   $('road').innerHTML=ORDER.map((c,i)=>`<a href="#course/${c}"><span class="step">ধাপ ${i+1}</span><b>${NAMES[c]}</b><span class="meta">${DESC[c]}</span></a>`).join('');
+  const tiles=$('tiles');
+  if(tiles)tiles.innerHTML=ORDER.map(c=>`<a class="tile ${c}" href="#course/${c}"><span class="play">▶</span><b>${NAMES[c]}</b><span>${DESC[c]}</span><span>১০ মডিউল · শেষে: ${MAKE[c]}</span></a>`).join('');
 }
 
 /* ---------- course overview ---------- */

@@ -34,47 +34,80 @@
 <main>
   <!-- HOME -->
   <div id="p-home" class="page">
-    <section class="hero"><div class="wrap">
-      <p class="tag">বাংলায় · ফ্রি · ফোনেই চলবে</p>
-      <h1>কোড শেখো<br>শূন্য থেকে, <span class="hot-t">বাংলায়</span></h1>
-      <p class="lead">HTML, CSS, JavaScript আর Python — প্রতিটা পাঠে সহজ বাংলা ব্যাখ্যা, বাস্তব উদাহরণ, আর নিজে কোড লিখে চালিয়ে দেখার এডিটর। আগে কখনো প্রোগ্রাম না করলেও সমস্যা নেই।</p>
-      <p><a class="btn hot" href="#course">শেখা শুরু করো »</a> <a class="btn" href="#html">কোড লিখে দেখো</a></p>
-      <div class="hero-code" aria-hidden="true"><pre><span class="k">for</span> day <span class="k">in</span> <span class="b">range</span>(<span class="n">1</span>, <span class="n">31</span>):
-    <span class="b">print</span>(<span class="s">"আজকে শিখলাম, দিন"</span>, day)
-<span class="c"># ৩০ দিনেই তুমি কোড লিখতে পারবে</span></pre></div>
+    <section class="hero"><div class="wrap hero-grid">
+      <div>
+        <p class="tag">বাংলায় · ফ্রি · ফোনেই চলবে</p>
+        <h1>Welcome to<br><span class="blue">CodeLearn</span></h1>
+        <p class="lead">শূন্য থেকে কোড শেখো — HTML, CSS, JavaScript আর Python, সহজ বাংলায় উদাহরণ আর হাতে-কলমে অনুশীলনসহ। 💎</p>
+        <p><a class="btn hot" href="#course">Get Started</a> <a class="btn ghost" href="#html">কোড লিখে দেখো</a></p>
+        <div class="hero-stats">
+          <div><b>৪</b><span>কোর্স</span></div>
+          <div><b>৪০</b><span>মডিউল</span></div>
+          <div><b>১০০%</b><span>বাংলা ব্যাখ্যা</span></div>
+        </div>
+      </div>
+      <div class="tilt-wrap" aria-hidden="true">
+        <div class="tilt t1"><b>HTML</b><pre>&lt;h1&gt;আমার পেজ&lt;/h1&gt;
+&lt;p&gt;প্রথম লেখা&lt;/p&gt;</pre></div>
+        <div class="tilt t2"><b>CSS</b><pre>h1 { color: coral; }
+button { padding: 10px; }</pre></div>
+        <div class="tilt t3"><b>JavaScript</b><pre>let n = 0;
+n = n + 1;
+console.log(n);</pre></div>
+        <div class="tilt t4"><b>Python</b><pre>for day in range(1, 31):
+    print("দিন", day)</pre></div>
+      </div>
     </div></section>
 
     <section><div class="wrap">
-      <h2>শেখার রাস্তা</h2>
-      <p>এই ক্রমে শিখলে সবচেয়ে সহজ হবে। একটা শেষ করে পরেরটায় যাও।</p>
-      <div class="road" id="road"></div>
+      <div class="feat3">
+        <div class="feat"><span class="ic blue-bg">📖</span><h3>পড়ো সহজ বাংলায়</h3><p>বাচ্চাকে বোঝানোর মতো গল্প আর বাস্তব উদাহরণ দিয়ে প্রতিটা পাঠ।</p></div>
+        <div class="feat"><span class="ic violet-bg">💡</span><h3>নিজে চালিয়ে দেখো</h3><p>প্রতিটা উদাহরণ এডিটরে বদলাও, রান করো — ভুল হলে বাংলায় বুঝিয়ে দেবো।</p></div>
+        <div class="feat"><span class="ic teal-bg">🛠️</span><h3>নিজের প্রজেক্ট বানাও</h3><p>প্রোফাইল পেজ, ক্যালকুলেটর, গেম — শেখা শেষে হাতে থাকবে আসল কাজ।</p></div>
+      </div>
+      <p class="center"><a class="btn hot" href="#course">Register Now — ফ্রি</a></p>
     </div></section>
 
     <section><div class="wrap">
-      <h2>কোর্সগুলো</h2>
-      <p>প্রতিটা কোর্সে ১০টা মডিউল — বেসিক থেকে অ্যাডভান্সড, শেষে প্রজেক্ট।</p>
-      <div class="cards" id="cards"></div>
+      <h2 class="center">৪টা কোর্স, ৪০টা মডিউল<br><span class="blue">শেখার জন্য তৈরি</span></h2>
+      <div class="tiles" id="tiles"></div>
     </div></section>
 
     <!-- ad-slot: home-middle (AdSense approve হলে এখানে unit বসবে) -->
     <div class="ad-slot" hidden></div>
 
-    <section><div class="wrap">
-      <h2>কীভাবে শিখবে</h2>
-      <div class="cards">
-        <div class="card"><b>১. পড়ো</b><p>বাচ্চাকে বোঝানোর মতো সহজ বাংলায়, গল্প আর বাস্তব উদাহরণ দিয়ে। কঠিন ইংরেজি শব্দের পাশে বাংলা মানেও থাকবে।</p></div>
-        <div class="card"><b>২. চালিয়ে দেখো</b><p>প্রতিটা উদাহরণ এডিটরে খুলে নিজে বদলাও, রান করো, ফল দেখো। ভুল হলে বাংলায় বুঝিয়ে দেবো কোথায় ভুল।</p></div>
-        <div class="card"><b>৩. নিজে বানাও</b><p>প্রতিটা পাঠে অনুশীলন আর কুইজ, কোর্স শেষে নিজের প্রজেক্ট — প্রোফাইল পেজ, ক্যালকুলেটর, গেম।</p></div>
+    <section><div class="wrap split">
+      <div class="editor-mock" aria-hidden="true">
+        <div class="mock-head"><i></i><i></i><i></i><span>editor — Python</span></div>
+        <pre><span class="k">for</span> day <span class="k">in</span> <span class="b">range</span>(<span class="n">1</span>, <span class="n">31</span>):
+    <span class="b">print</span>(<span class="s">"আজকে শিখলাম, দিন"</span>, day)
+<span class="c"># আউটপুট: আজকে শিখলাম, দিন 1 ...</span></pre>
+        <span class="mock-play">▶</span>
+      </div>
+      <div>
+        <h2>Freedom for<br>your creative<br>ideas<span class="dot">.</span></h2>
+        <p>শুধু পড়া না — এখানে কোড লিখলেই সাথে সাথে ফল দেখবে। ওয়েবসাইট, গেম, হিসাবের প্রোগ্রাম — মাথায় যা আসে বানিয়ে ফেলো।</p>
+        <p><a class="btn hot" href="#web">Get Started</a> <a class="btn ghost" href="#course">▶ কীভাবে কাজ করে?</a></p>
+        <ul class="mini3">
+          <li>✔ ফোনেই কোড রান হয়</li><li>✔ ভুল বাংলায় বোঝানো</li><li>✔ নিজের গতিতে শেখা</li>
+        </ul>
       </div>
     </div></section>
 
     <section><div class="wrap">
-      <h2>শেষে যা বানাতে পারবে</h2>
-      <div class="cards">
-        <div class="card"><b>নিজের প্রোফাইল পেজ</b><p>HTML + CSS দিয়ে নিজের নাম, ছবি, শখ আর লিংকসহ সুন্দর একটা ওয়েবপেজ।</p></div>
-        <div class="card"><b>ক্যালকুলেটর / কুইজ গেম</b><p>JavaScript দিয়ে বাটনে ক্লিক করলে কাজ করে এমন আসল ছোট অ্যাপ।</p></div>
-        <div class="card"><b>নম্বর-হিসাব প্রোগ্রাম</b><p>Python দিয়ে নম্বর নিয়ে গ্রেড আর গড় বের করা, কিংবা সংখ্যা-অনুমান গেম।</p></div>
+      <h2 class="center">The best platform<br><span class="muted-sm">নতুনদের জন্য সাজানো</span></h2>
+      <div class="bento">
+        <div class="bento-card lavender"><small>যেকোনো ডিভাইসে</small><h3>ফোনের ব্রাউজারেই<br>সব চলবে!</h3><a href="#html">Learn more →</a></div>
+        <div class="bento-card peach"><small>পাঠ</small><h3>প্রতিটা পাঠে উদাহরণ,<br>অনুশীলন আর কুইজ</h3><a href="#course">Learn more →</a></div>
+        <div class="bento-card mint"><small>কোর্স</small><h3>HTML, CSS, JS, Python<br>এক জায়গায়</h3><a href="#course">Learn more →</a></div>
+        <div class="bento-card cream"><small>ফিচার</small><h3>Hint, progress আর<br>বাংলা error বোঝানো</h3><a href="#web">Learn more →</a></div>
       </div>
+    </div></section>
+
+    <section><div class="wrap">
+      <h2 class="center">Choose your favorite<br><span class="blue">language</span> ✨</h2>
+      <div class="road" id="road"></div>
+      <div class="cards" id="cards" style="margin-top:16px"></div>
     </div></section>
 
     <section><div class="wrap">
@@ -90,7 +123,7 @@
     <section><div class="wrap">
       <h2>সাধারণ প্রশ্ন</h2>
       <details><summary>এটা কি ফ্রি?</summary><p>হ্যাঁ, সব পাঠ, এডিটর আর অনুশীলন ফ্রি।</p></details>
-      <details><summary>কোনটা দিয়ে শুরু করবো?</summary><p>ওয়েবসাইট বানাতে চাইলে HTML দিয়ে। প্রোগ্রামিংয়ের ভিত গড়তে চাইলে Python দিয়েও শুরু করা যায়। উপরের "শেখার রাস্তা" দেখো।</p></details>
+      <details><summary>কোনটা দিয়ে শুরু করবো?</summary><p>ওয়েবসাইট বানাতে চাইলে HTML দিয়ে। প্রোগ্রামিংয়ের ভিত গড়তে চাইলে Python দিয়েও শুরু করা যায়।</p></details>
       <details><summary>কতদিন লাগবে?</summary><p>প্রতিদিন অল্প করে পড়লে একটা কোর্স শেষ করতে মোটামুটি ২–৪ সপ্তাহ। এটা আনুমানিক — নিজের গতিই আসল।</p></details>
       <details><summary>ভুল হলে কী হবে?</summary><p>ভুল হওয়াই শেখার অংশ। এডিটর ভুলের লাইন লাল করে দেখাবে আর বাংলায় বলবে কী ঠিক করতে হবে।</p></details>
       <p style="margin-top:22px"><a class="btn hot" href="#course">এবার শুরু করো »</a></p>
