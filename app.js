@@ -483,3 +483,6 @@ var CLFX=(function(){
   }};
 })();
 CLFX.page();
+
+/* AutoJukti traffic beacon */
+(function(){try{var d=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'mobile':'desktop';var e='';var b=JSON.stringify({site:'codelearn',page:location.pathname,referrer:document.referrer||'',device:d,email:e});if(navigator.sendBeacon){navigator.sendBeacon('https://n8n-f2ty.srv1670697.hstgr.cloud/webhook/autojukti-traffic',new Blob([b],{type:'application/json'}));}else{fetch('https://n8n-f2ty.srv1670697.hstgr.cloud/webhook/autojukti-traffic',{method:'POST',headers:{'Content-Type':'application/json'},body:b,keepalive:true}).catch(function(){});}}catch(_){}})();
