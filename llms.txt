@@ -1,9 +1,9 @@
 # CodeLearn
 
-> CodeLearn is a free Bangla-language website for learning coding from zero: HTML, CSS, JavaScript and Python. Made by AutoJukti, a Bangladeshi AI automation agency.
+> CodeLearn is a free Bangla-language website for learning coding from zero: HTML, CSS, JavaScript, Python and Rust. Made by AutoJukti, a Bangladeshi AI automation agency.
 
 ## What it offers
-- 4 courses, 40 modules total (10 per course), each lesson in detailed Bangla with stories, real examples, line-by-line explanation, common mistakes, practice tasks with hints, and a 3-question quiz.
+- 5 courses, 50 modules total (10 per course), each lesson in detailed Bangla with stories, real examples, line-by-line explanation, common mistakes, practice tasks with hints, and a 3-question quiz.
 - In-browser code editor with syntax colours, line numbers, Bangla error explanations, and a combined HTML+CSS+JS "build a website" mode. Python runs in the browser.
 - Free, no account needed. Progress is saved in the learner's own browser. Works on a phone.
 

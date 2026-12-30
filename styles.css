@@ -82,6 +82,7 @@ dialog::backdrop{background:#14141c55}
 .g-css{background:linear-gradient(155deg,#c084fc,#6d28d9)}
 .g-js{background:linear-gradient(155deg,#ffb547,#ea580c)}
 .g-python{background:linear-gradient(155deg,#5ea2ff,#1d4ed8)}
+.g-rust{background:linear-gradient(155deg,#ff7a59,#b91c1c)}
 .hero-row{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:16px;margin-top:6px;animation:rise 1s .55s var(--ease) both}
 .hstat{display:flex;align-items:center;gap:13px;text-align:left;background:none;border:0;padding:10px 0;font:inherit;color:var(--ink);text-decoration:none;cursor:pointer;line-height:1.45;transition:transform .4s var(--ease)}
 .hstat:hover{transform:translateY(-4px)}

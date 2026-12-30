@@ -136,4 +136,36 @@
   <url><loc>https://code.autojukti.com/python/oop/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://code.autojukti.com/python/oop/try/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://code.autojukti.com/python/oop/practice/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://code.autojukti.com/rust/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://code.autojukti.com/editor/rust/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://code.autojukti.com/rust/intro/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://code.autojukti.com/rust/intro/try/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://code.autojukti.com/rust/intro/practice/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://code.autojukti.com/rust/variables/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://code.autojukti.com/rust/variables/try/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://code.autojukti.com/rust/variables/practice/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://code.autojukti.com/rust/types/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://code.autojukti.com/rust/types/try/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://code.autojukti.com/rust/types/practice/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://code.autojukti.com/rust/if/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://code.autojukti.com/rust/if/try/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://code.autojukti.com/rust/if/practice/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://code.autojukti.com/rust/loops/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://code.autojukti.com/rust/loops/try/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://code.autojukti.com/rust/loops/practice/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://code.autojukti.com/rust/functions/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://code.autojukti.com/rust/functions/try/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://code.autojukti.com/rust/functions/practice/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://code.autojukti.com/rust/ownership/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://code.autojukti.com/rust/ownership/try/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://code.autojukti.com/rust/ownership/practice/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://code.autojukti.com/rust/structs/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://code.autojukti.com/rust/structs/try/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://code.autojukti.com/rust/structs/practice/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://code.autojukti.com/rust/vectors/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://code.autojukti.com/rust/vectors/try/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://code.autojukti.com/rust/vectors/practice/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://code.autojukti.com/rust/errors/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://code.autojukti.com/rust/errors/try/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://code.autojukti.com/rust/errors/practice/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
 </urlset>

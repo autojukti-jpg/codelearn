@@ -3,15 +3,16 @@
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const NAMES={html:'HTML',css:'CSS',js:'JavaScript',python:'Python'};
+const NAMES={html:'HTML',css:'CSS',js:'JavaScript',python:'Python',rust:'Rust'};
 const DESC={
  html:'ওয়েবসাইটের কাঠামো — শিরোনাম, লেখা, ছবি, লিংক, ফর্ম।',
  css:'ওয়েবসাইটের সাজ — রং, ফন্ট, লেআউট, মোবাইলে ঠিক দেখানো।',
  js:'ওয়েবসাইটের প্রাণ — বাটনে ক্লিক, হিসাব, গেম, অ্যাপের আচরণ।',
- python:'প্রোগ্রামিংয়ের ভিত — হিসাব, অটোমেশন, ডেটা, ভবিষ্যতে AI।'};
-const MAKE={html:'নিজের প্রোফাইল পেজ',css:'সুন্দর, মোবাইল-বান্ধব ডিজাইন',js:'ক্যালকুলেটর / কুইজ গেম',python:'নম্বর-হিসাব প্রোগ্রাম / গেম'};
-const L={html:window.CL_HTML||[],css:window.CL_CSS||[],js:window.CL_JS||[],python:window.CL_PYTHON||[]};
-const ORDER=['html','css','js','python'];
+ python:'প্রোগ্রামিংয়ের ভিত — হিসাব, অটোমেশন, ডেটা, ভবিষ্যতে AI।',
+ rust:'দ্রুত আর নিরাপদ প্রোগ্রাম — সিস্টেম, গেম, বড় সফটওয়্যারের ভাষা।'};
+const MAKE={html:'নিজের প্রোফাইল পেজ',css:'সুন্দর, মোবাইল-বান্ধব ডিজাইন',js:'ক্যালকুলেটর / কুইজ গেম',python:'নম্বর-হিসাব প্রোগ্রাম / গেম',rust:'নম্বর-হিসাব ও গ্রেড প্রোগ্রাম'};
+const L={html:window.CL_HTML||[],css:window.CL_CSS||[],js:window.CL_JS||[],python:window.CL_PYTHON||[],rust:window.CL_RUST||[]};
+const ORDER=['html','css','js','python','rust'];
 
 /* ---------- progress (এই ব্রাউজারেই সেভ) ---------- */
 let done={};try{done=JSON.parse(localStorage.getItem('cl_done')||'{}')}catch(e){}
@@ -52,9 +53,11 @@ function overview(c){
 }
 
 /* ---------- syntax highlight ---------- */
-const KW={python:'False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield',
+const KW={rust:'fn let mut const if else match for while loop return struct enum impl trait pub use mod break continue in ref move self Self true false',
+python:'False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield',
 js:'await async break case catch class const continue default delete do else export extends false finally for function if import in instanceof let new null of return super switch this throw true try typeof undefined var void while yield'};
-const BI={python:'print input len range int str float list dict set tuple sum min max abs round sorted enumerate zip map filter type open bool',
+const BI={rust:'println print vec String Vec HashMap Option Result Some None Ok Err i32 i64 u32 usize f64 bool char str',
+python:'print input len range int str float list dict set tuple sum min max abs round sorted enumerate zip map filter type open bool',
 js:'console log document window Math JSON String Number Array Object alert setTimeout Date Promise parseInt'};
 const span=(c,t)=>`<span class="${c}">${esc(t)}</span>`;
 function paintCode(src,l){
@@ -135,7 +138,8 @@ function lesson(c,i){
 const FREE={html:'<h1>Hello</h1>\n<p>Write your HTML here.</p>',
 css:'h1 {\n  color: orangered;\n}\nbutton {\n  padding: 10px 20px;\n}',
 js:'console.log("Hello");',
-python:'name = input()\nprint("Hello", name)'};
+python:'name = input()\nprint("Hello", name)',
+rust:'fn main() {\n    println!("Hello from Rust!");\n}'};
 let lang='html',mode='free',cur=null,runId=0,failed=false;
 let code={...FREE},mine={...FREE},web={html:'<h1>আমার ওয়েবসাইট</h1>\n<p id="msg">বাটনে চাপ দাও</p>\n<button id="btn">চাপ দাও</button>',
 css:'body { font-family: sans-serif; text-align: center; }\nh1 { color: orangered; }\nbutton { padding: 10px 22px; font-size: 17px; }',
@@ -163,6 +167,11 @@ const out=t=>{$('log').textContent+=t};
 /* বাংলা error বোঝানো */
 function banglaError(m){
   const s=String(m);
+  if(/cannot find value|not found in this scope/.test(s))return 'এই নামে কিছু বানাও নাই — বানানটা দেখো, আগে let দিয়ে বানিয়েছো তো?';
+  if(/cannot assign twice to immutable|cannot borrow.*mutable/.test(s))return 'এই ভেরিয়েবলটা বদলানো যাবে না — বদলাতে চাইলে let-এর পরে mut লেখো: let mut x = ...';
+  if(/mismatched types/.test(s))return 'ধরন মিলছে না — যেখানে সংখ্যা দরকার সেখানে লেখা দিয়েছো, বা উল্টোটা।';
+  if(/borrow of moved value|use of moved value/.test(s))return 'Ownership: জিনিসটা আগেই দিয়ে দিয়েছো (move হয়ে গেছে), তাই আবার ব্যবহার করা যাবে না। ধার দিতে চাইলে & ব্যবহার করো।';
+  if(/expected `;`|expected expression/.test(s))return 'লেখার নিয়মে ভুল — সেমিকোলন (;) বা বন্ধনী বাদ পড়েছে কিনা দেখো।';
   if(/NameError|is not defined/.test(s))return 'এই নামে কিছু বানাও নাই — বানানটা দেখো, আগে ভেরিয়েবল/ফাংশনটা বানিয়েছো তো?';
   if(/SyntaxError|invalid syntax|Unexpected/.test(s))return 'লেখার নিয়মে ভুল — বন্ধনী, কোটেশন (" "), কোলন (:) বা কমা বাদ পড়েছে কিনা দেখো।';
   if(/IndentationError|unexpected indent/.test(s))return 'লাইনের শুরুর ফাঁক (indent) ঠিক নেই — Python-এ ভিতরের লাইনগুলো সমান ফাঁক দিয়ে শুরু করতে হয়।';
@@ -228,6 +237,17 @@ function run(){
       read:f=>{if(!Sk.builtinFiles?.files[f])throw 'File not found: '+f;return Sk.builtinFiles.files[f];}});
     setTimeout(()=>Sk.misceval.asyncToPromise(()=>Sk.importMainWithBody('<stdin>',false,code.python,true))
       .then(()=>{if(id===runId)ok()},e=>{if(id===runId)fail(e.toString(),e.traceback?.[0]?.lineno||e.lineno)}),300);
+    return;
+  }
+  if(mode!=='web'&&lang==='rust'){
+    lamp('run','Rust compile হচ্ছে... একটু অপেক্ষা করো');
+    fetch('https://play.rust-lang.org/execute',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({channel:'stable',mode:'debug',edition:'2021',crateType:'bin',tests:false,code:code.rust,backtrace:false})})
+    .then(r=>r.json()).then(d=>{if(id!==runId)return;
+      if(d.success){out(d.stdout||'');ok();}
+      else{const err=(d.stderr||'').split('\n').filter(l=>!/^\s*Compiling|^\s*Finished|^\s*Running/.test(l)).join('\n').trim();
+        const m=err.match(/src\/main\.rs:(\d+):/);fail(err||'Rust কোডে ভুল আছে।',m?+m[1]:0);}})
+    .catch(()=>{if(id===runId)fail('Rust চালানো যায়নি — ইন্টারনেট আছে কিনা দেখে আবার রান করো।');});
     return;
   }
   const hook='<script>const P=(t,m)=>parent.postMessage({bc:'+id+',t,m},"*");'+
@@ -311,7 +331,7 @@ function route(){
     $('codeLabel').textContent=isWeb?'কোড — '+webTab.toUpperCase():'কোড — '+NAMES[lang];
     $('stdin').hidden=isWeb||lang!=='python';
     $('stdin').value=free?'Rafi':(cur&&cur.stdin)||'5';
-    $('frame').hidden=!isWeb&&lang==='python';
+    $('frame').hidden=!isWeb&&(lang==='python'||lang==='rust');
     $('code').value=code[curLang()];$('result').textContent='';
     paint();
     if(mode!=='practice')run();
@@ -374,7 +394,7 @@ route();
 /* ===== হোমপেজের সাজ আর অ্যানিমেশন ===== */
 var CLFX=(function(){
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const AV={html:['</>','#14b8a6'],css:['{ }','#9b4dea'],js:['JS','#f08c16'],python:['Py','#3b72ee']};
+  const AV={html:['</>','#14b8a6'],css:['{ }','#9b4dea'],js:['JS','#f08c16'],python:['Py','#3b72ee'],rust:['Rs','#de4a2b']};
   const ALL=ORDER.flatMap(c=>L[c].map(x=>({c,x})));
   const href=({c,x})=>`/${c}/${x.id}/`;
 

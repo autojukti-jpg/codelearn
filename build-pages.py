@@ -5,15 +5,15 @@ base = "https://code.autojukti.com"
 shell = (root/"index.html").read_text()
 data = json.loads(subprocess.check_output(["node","-e","""
 global.window={};const fs=require('fs');
-for(const c of ['html','css','js','python'])eval(fs.readFileSync('data/'+c+'.js','utf8'));
-const out={};for(const c of ['html','css','js','python'])
+for(const c of ['html','css','js','python','rust'])eval(fs.readFileSync('data/'+c+'.js','utf8'));
+const out={};for(const c of ['html','css','js','python','rust'])
  out[c]=window['CL_'+c.toUpperCase()].map(x=>({id:x.id,title:x.title,level:x.level,what:(Array.isArray(x.what)?x.what.join(' '):(x.what||'')).replace(/<[^>]+>/g,'').slice(0,150)}));
 console.log(JSON.stringify(out));"""], cwd=root))
-NAMES={'html':'HTML','css':'CSS','js':'JavaScript','python':'Python'}
+NAMES={'html':'HTML','css':'CSS','js':'JavaScript','python':'Python','rust':'Rust'}
 DESC={'html':'ওয়েবসাইটের কাঠামো — শিরোনাম, লেখা, ছবি, লিংক, ফর্ম।',
 'css':'ওয়েবসাইটের সাজ — রং, ফন্ট, লেআউট, মোবাইলে ঠিক দেখানো।',
 'js':'ওয়েবসাইটের প্রাণ — বাটনে ক্লিক, হিসাব, গেম, অ্যাপের আচরণ।',
-'python':'প্রোগ্রামিংয়ের ভিত — হিসাব, অটোমেশন, ডেটা, ভবিষ্যতে AI।'}
+'python':'প্রোগ্রামিংয়ের ভিত — হিসাব, অটোমেশন, ডেটা, ভবিষ্যতে AI।','rust':'দ্রুত আর নিরাপদ প্রোগ্রাম — সিস্টেম, গেম, বড় সফটওয়্যারের ভাষা।'}
 urls=["/","/about.html","/contact.html","/privacy.html","/courses/","/web/"]
 def page(path,title,desc):
     s=shell
@@ -26,7 +26,7 @@ def page(path,title,desc):
     s=re.sub(r'(<meta property="og:url" content=")[^"]*(")',r'\g<1>'+base+path+r'\g<2>',s)
     d=root/path.strip('/'); d.mkdir(parents=True,exist_ok=True)
     (d/"index.html").write_text(s); urls.append(path)
-page("/courses/","সব কোর্স — CodeLearn | HTML, CSS, JavaScript, Python বাংলায়","বাংলায় ফ্রি কোডিং কোর্স বেছে নাও — HTML, CSS, JavaScript, Python। প্রতিটা ১০ মডিউল, এডিটর আর কুইজসহ। Made by AutoJukti.")
+page("/courses/","সব কোর্স — CodeLearn | HTML, CSS, JavaScript, Python, Rust বাংলায়","বাংলায় ফ্রি কোডিং কোর্স বেছে নাও — HTML, CSS, JavaScript, Python, Rust। প্রতিটা ১০ মডিউল, এডিটর আর কুইজসহ। Made by AutoJukti.")
 page("/web/","ওয়েবসাইট বানাও — HTML + CSS + JS একসাথে | CodeLearn","ব্রাউজারেই HTML, CSS আর JavaScript একসাথে লিখে নিজের ওয়েবসাইট বানাও। ফ্রি, ফোনেই চলবে।")
 for c,lessons in data.items():
     page(f"/{c}/",f"{NAMES[c]} কোর্স বাংলায় — CodeLearn",f"{DESC[c]} ১০টা মডিউল বাংলায়, নিজে কোড লিখে রান করার এডিটরসহ। ফ্রি।")
