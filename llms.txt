@@ -15,3 +15,6 @@
 
 ## Maker
 Made by AutoJukti (https://autojukti.com/) — lead gen automation, Facebook automation, Messenger automation, website automation system, email automation. Tagline: "AutoJukti — Smart Automation for Smart Business!"
+
+## Student Tools (sister site)
+- Free weekly live MCQ exam for SSC/HSC students: every Thursday 9 PM Bangladesh time, 25 questions, 30 minutes, pass 60% to earn 100 points. Join: https://student.autojukti.com/weekly-exam/
