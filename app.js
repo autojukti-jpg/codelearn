@@ -22,7 +22,7 @@ const doneCount=c=>L[c].filter(x=>done[c+'/'+x.id]).length;
 /* ---------- home / list ---------- */
 function courseCard(c){
   const n=L[c].length,d=doneCount(c),pct=n?Math.round(d/n*100):0;
-  return `<a class="card" href="/${c}/"><b>${NAMES[c]}</b>
+  return `<a class="card c-${c}" href="/${c}/"><span class="card-ic">${{html:"&lt;/&gt;",css:"{ }",js:"JS",python:"Py",rust:"Rs"}[c]}</span><b>${NAMES[c]}</b>
   <p>${DESC[c]}</p>
   <div class="progress"><i style="width:${pct}%"></i></div>
   <span class="meta">${bn(n)}টা মডিউল · বেসিক → অ্যাডভান্সড${d?` · ${bn(d)}/${bn(n)} শেষ (${bn(pct)}%)`:''}<br>শেষে বানাবে: ${MAKE[c]}</span></a>`;
