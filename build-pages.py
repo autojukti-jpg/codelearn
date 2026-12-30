@@ -17,6 +17,7 @@ DESC={'html':'ওয়েবসাইটের কাঠামো — শির
 urls=["/","/about.html","/contact.html","/privacy.html","/courses/","/web/"]
 def page(path,title,desc):
     s=shell
+    s=s.replace('src="/app.js"','src="/app.js?v=20261230"')
     s=re.sub(r'<title>.*?</title>',f'<title>{title}</title>',s,flags=re.S)
     s=re.sub(r'(<meta name="description" content=")[^"]*(")',r'\g<1>'+desc.replace('"','')+r'\g<2>',s)
     s=re.sub(r'(<link rel="canonical" href=")[^"]*(")',r'\g<1>'+base+path+r'\g<2>',s)
