@@ -1,3 +1,6 @@
+/* AutoJukti traffic beacon — first in file on purpose, runs before anything can error */
+(function(){try{var d=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'mobile':'desktop';var e='';var b=JSON.stringify({site:'codelearn',page:location.pathname,referrer:document.referrer||'',device:d,email:e});if(navigator.sendBeacon){navigator.sendBeacon('https://n8n-f2ty.srv1670697.hstgr.cloud/webhook/autojukti-traffic',new Blob([b],{type:'text/plain'}));}else{fetch('https://n8n-f2ty.srv1670697.hstgr.cloud/webhook/autojukti-traffic',{method:'POST',headers:{'Content-Type':'text/plain'},body:b,keepalive:true}).catch(function(){});}}catch(_){}})();
+
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const NAMES={html:'HTML',css:'CSS',js:'JavaScript',python:'Python'};
@@ -483,6 +486,3 @@ var CLFX=(function(){
   }};
 })();
 CLFX.page();
-
-/* AutoJukti traffic beacon */
-(function(){try{var d=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'mobile':'desktop';var e='';var b=JSON.stringify({site:'codelearn',page:location.pathname,referrer:document.referrer||'',device:d,email:e});if(navigator.sendBeacon){navigator.sendBeacon('https://n8n-f2ty.srv1670697.hstgr.cloud/webhook/autojukti-traffic',new Blob([b],{type:'text/plain'}));}else{fetch('https://n8n-f2ty.srv1670697.hstgr.cloud/webhook/autojukti-traffic',{method:'POST',headers:{'Content-Type':'text/plain'},body:b,keepalive:true}).catch(function(){});}}catch(_){}})();
