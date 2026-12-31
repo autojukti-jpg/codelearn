@@ -16,7 +16,7 @@ const ORDER=['html','css','js','python','rust'];
 
 /* ---------- progress (এই ব্রাউজারেই সেভ) ---------- */
 let done={};try{done=JSON.parse(localStorage.getItem('cl_done')||'{}')}catch(e){}
-const saveDone=()=>{try{localStorage.setItem('cl_done',JSON.stringify(done))}catch(e){}};
+const saveDone=()=>{try{localStorage.setItem('cl_done',JSON.stringify(done))}catch(e){}try{document.dispatchEvent(new Event('cl-progress'))}catch(e){}};
 const doneCount=c=>L[c].filter(x=>done[c+'/'+x.id]).length;
 
 /* ---------- home / list ---------- */
@@ -506,3 +506,128 @@ var CLFX=(function(){
   }};
 })();
 CLFX.page();
+
+/* ---------- login + account progress (Student Tools-এর একই account) ---------- */
+(function(){
+  var SB_URL='https://lpmulscoglychlyyhyal.supabase.co';
+  var SB_KEY='sb_publishable_BRKaI8iv92OcD3RkgUYJVg_vlGx0zgS';
+  var icon=document.querySelector('.icons a[aria-label="আমার অগ্রগতি"]');
+  if(!icon)return;
+  icon.removeAttribute('href');icon.setAttribute('role','button');icon.style.cursor='pointer';
+  icon.setAttribute('aria-label','লগইন / আমার প্রোফাইল');
+  var dlg=document.createElement('dialog');dlg.id='clAuth';dlg.setAttribute('aria-label','লগইন ও প্রোফাইল');
+  dlg.innerHTML='<div class="cla-box"><button type="button" class="cla-x" aria-label="বন্ধ করো">✕</button><div class="cla-body"></div></div>';
+  document.body.appendChild(dlg);
+  var body=dlg.querySelector('.cla-body');
+  dlg.querySelector('.cla-x').onclick=function(){dlg.close()};
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+  var sb=null,user=null,mode='login',msg='';
+  function loadSb(cb){
+    if(window.supabase){cb();return}
+    var s=document.createElement('script');
+    s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
+    s.onload=cb;s.onerror=function(){msg='ইন্টারনেটে সমস্যা, আবার চেষ্টা করো।';paint()};
+    document.head.appendChild(s);
+  }
+  function client(){if(!sb)sb=window.supabase.createClient(SB_URL,SB_KEY);return sb}
+  function totalDone(){return ORDER.reduce(function(s,c){return s+doneCount(c)},0)}
+  function lastLesson(){
+    try{return JSON.parse(localStorage.getItem('cl_last')||'null')}catch(e){return null}
+  }
+  function nextLesson(){
+    for(var i=0;i<ORDER.length;i++){var c=ORDER[i];
+      for(var j=0;j<L[c].length;j++){if(!done[c+'/'+L[c][j].id])return{c:c,x:L[c][j]}}}
+    return null;
+  }
+  function progressHtml(){
+    var rows=ORDER.map(function(c){
+      var n=L[c].length,d=doneCount(c),p=n?Math.round(d/n*100):0;
+      var nx=L[c].find(function(x){return !done[c+'/'+x.id]});
+      return '<div class="cla-row"><div class="cla-row-t"><b>'+NAMES[c]+'</b><span>'+bn(d)+'/'+bn(n)+' শেষ ('+bn(p)+'%)</span></div>'+
+        '<div class="progress"><i style="width:'+p+'%"></i></div>'+
+        (nx?'<a class="cla-next" href="/'+c+'/'+nx.id+'/">▶ '+(d?'এখান থেকে আবার শুরু':'শুরু করো')+': '+esc(nx.title)+'</a>':'<span class="cla-next">✔ পুরো কোর্স শেষ!</span>')+'</div>';
+    }).join('');
+    var last=lastLesson();
+    return '<p class="cla-sum">মোট <b>'+bn(totalDone())+'টা</b> মডিউল শেষ করেছো।</p>'+rows+
+      (last&&last.url?'<p><a class="btn hot small" href="'+esc(last.url)+'">শেষ যেখানে ছিলে সেখান থেকে চালিয়ে যাও »</a></p>':'');
+  }
+  function paint(){
+    if(user){
+      var name=(user.user_metadata&&user.user_metadata.full_name)||user.email||'';
+      body.innerHTML='<h3>আমার প্রোফাইল</h3><p class="cla-mail">'+esc(name)+'</p>'+
+        '<p class="cla-note">তোমার অগ্রগতি অ্যাকাউন্টে সেভ হচ্ছে — অন্য ফোন/কম্পিউটারে লগইন করলেও একই অগ্রগতি পাবে।</p>'+
+        progressHtml()+(msg?'<p class="cla-msg">'+esc(msg)+'</p>':'')+
+        '<button type="button" class="btn small" id="claOut">লগআউট</button>';
+      body.querySelector('#claOut').onclick=function(){
+        client().auth.signOut().then(function(){user=null;msg='লগআউট হয়েছে।';paint()});
+      };
+      return;
+    }
+    body.innerHTML='<h3>'+(mode==='login'?'লগইন করো':'অ্যাকাউন্ট খোলো')+'</h3>'+
+      '<p class="cla-note">Student Tools-এর অ্যাকাউন্ট দিয়েই লগইন হবে। লগইন করলে কতটুকু শেষ করেছো আর কোথা থেকে আবার শুরু করবে — সব অ্যাকাউন্টে সেভ থাকবে, অন্য device-এও।</p>'+
+      '<button type="button" class="btn cla-google" id="claGoogle">Google দিয়ে লগইন</button>'+
+      '<p class="cla-or">অথবা ইমেইল দিয়ে</p>'+
+      '<form id="claForm"><label>ইমেইল<input type="email" id="claEmail" required autocomplete="email"></label>'+
+      '<label>পাসওয়ার্ড<input type="password" id="claPass" required minlength="6" autocomplete="'+(mode==='login'?'current-password':'new-password')+'"></label>'+
+      (msg?'<p class="cla-msg">'+esc(msg)+'</p>':'')+
+      '<button type="submit" class="btn hot cla-wide">'+(mode==='login'?'লগইন':'অ্যাকাউন্ট খোলো')+'</button></form>'+
+      '<p class="cla-switch">'+(mode==='login'?'অ্যাকাউন্ট নেই? <a href="#" id="claSwap">অ্যাকাউন্ট খোলো</a>':'অ্যাকাউন্ট আছে? <a href="#" id="claSwap">লগইন করো</a>')+'</p>'+
+      '<p class="cla-note">লগইন ছাড়াও সব পাঠ ফ্রি পড়া যাবে, অগ্রগতি এই ব্রাউজারেই সেভ থাকবে।</p>';
+    body.querySelector('#claSwap').onclick=function(e){e.preventDefault();mode=mode==='login'?'signup':'login';msg='';paint()};
+    body.querySelector('#claGoogle').onclick=function(){
+      client().auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
+    };
+    body.querySelector('#claForm').onsubmit=function(e){
+      e.preventDefault();
+      var email=body.querySelector('#claEmail').value.trim();
+      var pass=body.querySelector('#claPass').value;
+      msg='একটু অপেক্ষা করো…';paint();
+      var p=mode==='login'
+        ?client().auth.signInWithPassword({email:email,password:pass})
+        :client().auth.signUp({email:email,password:pass,options:{emailRedirectTo:location.origin+location.pathname}});
+      p.then(function(r){
+        if(r.error){msg=/confirm/i.test(r.error.message)?'ইমেইল এখনো কনফার্ম হয়নি — inbox/spam দেখো।':/invalid/i.test(r.error.message)?'ইমেইল বা পাসওয়ার্ড ভুল।':r.error.message;paint();return}
+        if(mode==='signup'&&!r.data.session){msg='অ্যাকাউন্ট খোলা হয়েছে! ইমেইলে confirm link গেছে, ওইটা চাপলেই লগইন হবে।';mode='login';paint();return}
+        user=r.data.user;msg='লগইন হয়েছে! অগ্রগতি অ্যাকাউন্টে সেভ হচ্ছে।';syncFromAccount();paint();
+      }).catch(function(){msg='সমস্যা হয়েছে, আবার চেষ্টা করো।';paint()});
+    };
+  }
+  function syncFromAccount(){
+    if(!user)return;
+    var md=user.user_metadata||{};
+    var remote=md.cl_done||{};
+    var changed=false;
+    Object.keys(remote).forEach(function(k){if(remote[k]&&!done[k]){done[k]=true;changed=true}});
+    if(changed){saveDone();try{paintHome()}catch(e){}}
+    if(md.cl_last&&!lastLesson()){try{localStorage.setItem('cl_last',JSON.stringify(md.cl_last))}catch(e){}}
+    pushToAccount();
+  }
+  var pushTimer=0;
+  function pushToAccount(){
+    if(!user||!sb)return;
+    clearTimeout(pushTimer);
+    pushTimer=setTimeout(function(){
+      sb.auth.updateUser({data:{cl_done:done,cl_last:lastLesson()}}).then(function(r){
+        if(r.data&&r.data.user)user=r.data.user;
+      }).catch(function(){});
+    },600);
+  }
+  /* lesson page-e thakle "shesh kothay chilam" mone rakho */
+  var m=location.pathname.match(/^\/(html|css|js|python|rust)\/([^\/]+)\/?$/);
+  if(m&&L[m[1]]&&L[m[1]].some(function(x){return x.id===m[2]})){
+    try{localStorage.setItem('cl_last',JSON.stringify({url:location.pathname,at:Date.now()}))}catch(e){}
+  }
+  document.addEventListener('cl-progress',pushToAccount);
+  icon.addEventListener('click',function(e){e.preventDefault();msg='';paint();dlg.showModal();loadSb(function(){paint()})});
+  loadSb(function(){
+    client().auth.getSession().then(function(r){
+      user=r.data.session?r.data.session.user:null;
+      if(user)syncFromAccount();
+    }).catch(function(){});
+    client().auth.onAuthStateChange(function(_e,session){
+      var was=!!user;user=session?session.user:null;
+      if(user&&!was)syncFromAccount();
+      if(dlg.open)paint();
+    });
+  });
+})();

@@ -435,3 +435,26 @@ a.card:hover{transform:translateY(-8px) rotate(-.5deg);box-shadow:0 26px 44px #1
 .card.c-js{background:linear-gradient(150deg,#f59e0b,#ea580c)}
 .card.c-python{background:linear-gradient(150deg,#3b82f6,#1d4ed8)}
 .card.c-rust{background:linear-gradient(150deg,#f0522e,#991b1b)}
+
+/* login / profile */
+dialog#clAuth{width:min(480px,94vw);max-height:88vh;border:0;border-radius:22px;padding:0;box-shadow:0 30px 90px #14141c40;overflow:auto}
+dialog#clAuth[open]{animation:rise .4s var(--ease)}
+.cla-box{position:relative;padding:26px 24px 22px}
+.cla-x{position:absolute;top:12px;right:12px;border:0;background:#f3f4fb;border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:15px}
+.cla-body h3{font-size:22px;margin:0 0 8px}
+.cla-note{font-size:14px}
+.cla-mail{font-weight:700;color:var(--ink);margin-bottom:4px;word-break:break-all}
+.cla-google,.cla-wide{width:100%;text-align:center}
+.cla-or{text-align:center;margin:14px 0 4px;font-size:13.5px}
+#claForm label{display:block;font-weight:700;font-size:14px;color:var(--ink);margin-top:12px}
+#claForm input{display:block;width:100%;margin-top:5px;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font:inherit;background:#fff}
+#claForm .btn{margin-top:16px}
+.cla-msg{color:var(--coral-d);font-weight:600;font-size:14px;margin-top:12px}
+.cla-switch{text-align:center;margin-top:14px;font-size:14.5px}
+.cla-switch a{color:var(--blue);font-weight:700}
+.cla-sum{color:var(--ink)}
+.cla-row{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:#fbfbff}
+.cla-row-t{display:flex;justify-content:space-between;gap:10px;color:var(--ink)}
+.cla-row-t span{color:var(--muted);font-size:13.5px}
+.cla-row .progress{margin:8px 0}
+.cla-next{font-size:14px;font-weight:700;color:var(--blue);text-decoration:none}
