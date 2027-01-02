@@ -631,3 +631,6 @@ CLFX.page();
     });
   });
 })();
+
+/* Autojukti Bd Facebook + Messenger links in footer (Emon order 2 Jan 2027) */
+document.addEventListener('DOMContentLoaded',function(){try{var f=document.querySelector('footer .muted')||document.querySelector('footer');if(!f||document.getElementById('aj-social-links'))return;var d=document.createElement('p');d.id='aj-social-links';d.style.marginTop='10px';d.innerHTML='<a href="https://www.facebook.com/profile.php?id=61598056629935" target="_blank" rel="noopener" style="display:inline-block;padding:8px 18px;border-radius:999px;background:#1877F2;color:#fff;font-weight:700;text-decoration:none;margin-right:8px">Facebook</a><a href="https://m.me/61598056629935" target="_blank" rel="noopener" style="display:inline-block;padding:8px 18px;border-radius:999px;background:linear-gradient(135deg,#00B2FF,#006AFF);color:#fff;font-weight:700;text-decoration:none">Messenger</a>';f.appendChild(d);}catch(e){}});
